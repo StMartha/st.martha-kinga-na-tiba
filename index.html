@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>St. Martha Hospital — Kinga na Tiba</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="img/kli.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ─────────────────────────────────────────────
+       DESIGN TOKENS
+    ───────────────────────────────────────────── */
+    :root {
+      --navy:    #0B1E3D;
+      --navy-mid:#132B52;
+      --teal:    #13C5DD;
+      --teal-dark:#0EA8BF;
+      --teal-pale:#E4F9FC;
+      --gold:    #E8B84B;
+      --white:   #FFFFFF;
+      --off-white:#F7F8FA;
+      --text:    #2D3A4A;
+      --muted:   #6B7A8D;
+      --border:  #DCE3EC;
+      --shadow:  0 8px 40px rgba(11,30,61,0.10);
+      --shadow-hover: 0 20px 60px rgba(11,30,61,0.18);
+      --radius:  14px;
+      --radius-lg:22px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --transition:   all 0.36s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─────────────────────────────────────────────
+       BASE RESET
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─────────────────────────────────────────────
+       TOPBAR
+    ───────────────────────────────────────────── */
+    .topbar {
+      background: var(--navy);
+      padding: 10px 0;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+    }
+    .topbar a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topbar a:hover { color: var(--teal); }
+    .topbar .separator { color: rgba(255,255,255,0.2); margin: 0 14px; }
+    .topbar .social-icons { display: flex; gap: 14px; }
+    .topbar .social-icons a {
+      width: 28px; height: 28px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+    }
+    .topbar .social-icons a:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+
+    /* ─────────────────────────────────────────────
+       NAVBAR — sticky, transitions on scroll
+    ───────────────────────────────────────────── */
+    .main-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+      box-shadow: 0 2px 20px rgba(11,30,61,0.06);
+    }
+    .main-navbar.scrolled {
+      box-shadow: 0 4px 30px rgba(11,30,61,0.13);
+    }
+    .navbar-brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--teal);
+      line-height: 1;
+      margin: 0;
+    }
+    .navbar-brand-text p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--navy);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 2px 0 0;
+    }
+    .nav-link-custom {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--navy) !important;
+      padding: 8px 16px !important;
+      border-radius: 8px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-link-custom::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 16px; right: 16px;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+    .nav-link-custom:hover::after,
+    .nav-link-custom.active::after { transform: scaleX(1); }
+    .nav-link-custom:hover { color: var(--teal) !important; }
+    .nav-cta {
+      background: var(--teal);
+      color: var(--navy) !important;
+      font-weight: 600;
+      padding: 9px 22px !important;
+      border-radius: 50px;
+    }
+    .nav-cta:hover { background: var(--teal-dark) !important; }
+    .nav-cta::after { display: none; }
+    .dropdown-menu {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 8px;
+    }
+    .dropdown-item {
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      padding: 8px 14px;
+      transition: var(--transition);
+    }
+    .dropdown-item:hover { background: var(--teal-pale); color: var(--teal-dark); }
+
+    /* LIVE BADGE */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EDFAF5;
+      border: 1px solid #B6EDD7;
+      color: #1A8F5E;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      background: #22C178;
+      border-radius: 50%;
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    /* ─────────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      background: var(--navy);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(19,197,221,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 0% 100%, rgba(19,197,221,0.07) 0%, transparent 50%),
+        linear-gradient(135deg, #0B1E3D 0%, #132B52 60%, #0B1E3D 100%);
+      z-index: 0;
+    }
+    /* Geometric accent lines */
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-lines svg { width: 100%; height: 100%; }
+
+    .hero .container { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--teal);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.5vw, 72px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 28px;
+      letter-spacing: -1px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.65);
+      max-width: 540px;
+      margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 34px;
+      border-radius: 50px;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-hero-primary:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(19,197,221,0.35);
+    }
+    .btn-hero-outline {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-weight: 500;
+      font-size: 15px;
+      padding: 14px 34px;
+      border-radius: 50px;
+      background: transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-hero-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-2px);
+    }
+    /* Hero stat pills */
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.3;
+      max-width: 70px;
+    }
+    .hero-stat-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,0.15);
+    }
+    /* Hero image card */
+    .hero-image-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .hero-image-card img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-image-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px;
+      background: linear-gradient(0deg, rgba(11,30,61,0.92) 0%, transparent 100%);
+    }
+    .hero-image-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+    .hero-image-text {
+      color: white;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    /* Floating badge */
+    .hero-float-badge {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 5;
+    }
+    .hero-float-icon {
+      width: 42px; height: 42px;
+      background: var(--teal-pale);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal-dark);
+      font-size: 18px;
+    }
+    .hero-float-text strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+    }
+    .hero-float-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ─────────────────────────────────────────────
+       SECTION UTILITIES
+    ───────────────────────────────────────────── */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+    .section-body {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .section-py { padding: 96px 0; }
+
+    /* ─────────────────────────────────────────────
+       ABOUT / WHY US
+    ───────────────────────────────────────────── */
+    .about-section { background: var(--off-white); }
+    .about-image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: visible;
+    }
+    .about-img {
+      width: 100%;
+      height: 540px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      display: block;
+      box-shadow: var(--shadow);
+    }
+    .about-accent-card {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--navy);
+      color: white;
+      padding: 22px 26px;
+      border-radius: var(--radius);
+      box-shadow: 0 16px 50px rgba(11,30,61,0.3);
+      z-index: 5;
+    }
+    .about-accent-card .big-num {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .about-accent-card .big-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      transition: var(--transition);
+      cursor: default;
+    }
+    .feature-pill:hover {
+      border-color: var(--teal);
+      background: var(--teal-pale);
+      color: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+    .feature-pill i { color: var(--teal); font-size: 16px; }
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    /* ─────────────────────────────────────────────
+       APPOINTMENT BANNER
+    ───────────────────────────────────────────── */
+    .appt-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0E3060 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .appt-banner::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(19,197,221,0.15) 0%, transparent 70%);
+    }
+    .appt-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(232,184,75,0.08) 0%, transparent 70%);
+    }
+    .appt-content { position: relative; z-index: 2; }
+    .appt-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      backdrop-filter: blur(10px);
+    }
+    .appt-card p { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.75; }
+    .btn-appt {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-appt:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(19,197,221,0.3);
+    }
+
+    /* ─────────────────────────────────────────────
+       PROGRAMS BANNER
+    ───────────────────────────────────────────── */
+    .programs-section { background: var(--white); }
+    .programs-banner-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .programs-banner-wrap img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+    .programs-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11,30,61,0.75) 0%, rgba(19,197,221,0.35) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-programs {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      transition: var(--transition);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    }
+    .btn-programs:hover {
+      background: var(--teal);
+      color: var(--navy);
+      transform: scale(1.04);
+    }
+
+    /* ─────────────────────────────────────────────
+       HEALTH ALERTS CAROUSEL
+    ───────────────────────────────────────────── */
+    .alerts-section {
+      background: var(--navy);
+      padding: 96px 0;
+      overflow: hidden;
+    }
+    .alerts-section .section-label { color: rgba(19,197,221,0.8); }
+    .alerts-section .section-label::before { background: rgba(19,197,221,0.4); }
+    .alerts-section .section-title { color: var(--white); }
+    .alerts-section .section-body { color: rgba(255,255,255,0.55); }
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      margin-top: 48px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .alert-card {
+      min-width: 100%;
+      height: 540px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .alert-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(11,30,61,0.92) 0%, rgba(11,30,61,0.3) 60%, transparent 100%);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .alert-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .alert-overlay h3 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.5vw, 40px);
+      font-weight: 700;
+      color: white;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .alert-overlay p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 24px;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+    .btn-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      width: fit-content;
+      transition: var(--transition);
+    }
+    .btn-alert:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+    /* Carousel nav */
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .carousel-dot.active {
+      background: var(--teal);
+      width: 24px;
+      border-radius: 4px;
+    }
+    .carousel-btns { display: flex; gap: 10px; }
+    .carousel-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: var(--transition);
+    }
+    .carousel-btn:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+
+    /* ─────────────────────────────────────────────
+       BLOG / SMART TIPS
+    ───────────────────────────────────────────── */
+    .blog-section { background: var(--off-white); }
+    .blog-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--teal);
+    }
+    .blog-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .blog-card:hover .blog-card-img { transform: scale(1.04); }
+    .blog-card-img-wrap { overflow: hidden; }
+    .blog-card-body {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-category {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+    }
+    .blog-card-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 12px;
+      text-decoration: none;
+      display: block;
+      transition: var(--transition);
+    }
+    .blog-card-title:hover { color: var(--teal-dark); }
+    .blog-card-excerpt {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .blog-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .blog-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .blog-author img {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .blog-meta span { display: flex; align-items: center; gap: 4px; }
+    .blog-meta i { color: var(--teal); }
+    .btn-view-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-view-more:hover {
+      background: var(--teal);
+      color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(19,197,221,0.3);
+    }
+
+    /* ─────────────────────────────────────────────
+       SEARCH / FIND A DOCTOR
+    ───────────────────────────────────────────── */
+    .search-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #0E3060 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .search-section::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 600px; height: 100%;
+      background: radial-gradient(ellipse at right center, rgba(19,197,221,0.1) 0%, transparent 60%);
+    }
+    .search-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      display: flex;
+      gap: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .search-box select,
+    .search-box input {
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+    }
+    .search-box select { 
+      border-right: 1px solid var(--border);
+      color: var(--muted);
+      min-width: 180px;
+      cursor: pointer;
+    }
+    .search-box input { flex: 1; }
+    .btn-search {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .btn-search:hover {
+      background: var(--gold);
+      transform: none;
+    }
+    .doctor-results { margin-top: 24px; }
+    .doctor-result-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+    .doctor-result-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(19,197,221,0.4);
+    }
+    .doctor-result-card img {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(19,197,221,0.4);
+    }
+    .doctor-info h6 { color: white; font-weight: 600; margin: 0 0 4px; }
+    .doctor-info small { color: var(--teal); font-style: italic; font-size: 13px; }
+    .doctor-info .quote { color: rgba(255,255,255,0.4); font-size: 11px; display: block; margin-top: 3px; }
+    .doctor-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-doc-profile {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-doc-profile:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .btn-doc-book {
+      background: var(--teal);
+      border: none;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-doc-book:hover { background: var(--gold); }
+
+    /* ─────────────────────────────────────────────
+       IMPACT SECTION
+    ───────────────────────────────────────────── */
+    .impact-section { background: var(--white); }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .impact-item {
+      background: var(--off-white);
+      padding: 48px 32px;
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+    }
+    .impact-item:hover {
+      background: var(--navy);
+    }
+    .impact-item:hover .impact-num { color: var(--teal); }
+    .impact-item:hover .impact-label { color: rgba(255,255,255,0.6); }
+    .impact-item:hover .impact-icon { background: rgba(19,197,221,0.1); color: var(--teal); }
+    .impact-icon {
+      width: 56px; height: 56px;
+      background: var(--teal-pale);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 22px;
+      color: var(--teal-dark);
+      transition: var(--transition);
+    }
+    .impact-num {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 8px;
+      transition: var(--transition);
+    }
+    .impact-label {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    /* ─────────────────────────────────────────────
+       MODAL
+    ───────────────────────────────────────────── */
+    .modal-content {
+      border: none;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 40px 100px rgba(11,30,61,0.3);
+    }
+    .modal-doc-img {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--teal);
+      display: block;
+      margin: 0 auto 16px;
+    }
+    .modal-doc-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+    }
+    .modal-doc-specialty {
+      color: var(--teal-dark);
+      font-style: italic;
+      text-align: center;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .modal-doc-bio {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    .btn-modal-book {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 12px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      transition: var(--transition);
+      display: block;
+      margin: 0 auto;
+    }
+    .btn-modal-book:hover { background: var(--navy); color: white; }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.65);
+    }
+    .footer-main { padding: 80px 0 48px; }
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--teal);
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+    .footer-contact p {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .footer-contact i { color: var(--teal); margin-top: 2px; flex-shrink: 0; }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .footer-links a i { color: var(--teal); font-size: 12px; }
+    .footer-links a:hover { color: var(--teal); padding-left: 4px; }
+    .newsletter-input {
+      display: flex;
+      gap: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .newsletter-input input {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: none;
+      padding: 12px 16px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+    .newsletter-input input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-input button {
+      background: var(--teal);
+      border: none;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    .newsletter-input button:hover { background: var(--gold); }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .footer-social a:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 20px 0;
+      font-size: 13px;
+    }
+    .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+    /* ─────────────────────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─────────────────────────────────────────────
+       BACK TO TOP
+    ───────────────────────────────────────────── */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 46px;
+      height: 46px;
+      background: var(--teal);
+      color: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(19,197,221,0.4);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: var(--transition);
+      z-index: 999;
+    }
+    .back-to-top.show { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--navy); color: var(--teal); }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────── */
+    @media (max-width: 991px) {
+      .hero { min-height: auto; padding: 80px 0; }
+      .hero-image-card { margin-top: 48px; }
+      .hero-float-badge { right: 0; top: -16px; }
+      .about-accent-card { right: 0; bottom: -16px; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .impact-item { padding: 36px 24px; }
+    }
+    @media (max-width: 575px) {
+      .section-py { padding: 64px 0; }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .search-box { flex-direction: column; }
+      .search-box select { border-right: none; border-bottom: 1px solid var(--border); min-width: auto; }
+      .alert-overlay { padding: 28px 20px; }
+    }
+
+    /* Divider dot for topbar */
+    @media (max-width: 767px) {
+      .topbar-contact { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     TOPBAR
+═══════════════════════════════════════════════ -->
+<div class="topbar d-none d-lg-block">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center gap-1">
+          <a href="tel:+254731948998"><i class="bi bi-telephone"></i> +254 731 948 998</a>
+          <span class="separator">|</span>
+          <a href="mailto:stmarthasmedicare@gmail.com"><i class="bi bi-envelope"></i> stmarthasmedicare@gmail.com</a>
+        </div>
+      </div>
+      <div class="col-md-6 text-end">
+        <div class="social-icons justify-content-end">
+          <a href="https://www.facebook.com/stmarthaknt/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://youtube.com/@stmarthaknt?si=yd3JQ_eJIdtj_wxj" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR (sticky, exactly where original had it)
+═══════════════════════════════════════════════ -->
+<div class="main-navbar" id="mainNavbar">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg py-2">
+      <a href="index.html" class="navbar-brand d-flex align-items-center" style="gap:14px; text-decoration:none;">
+        <img src="img/logo4.png" alt="St. Martha Hospital Logo" style="height:90px;">
+        <div class="navbar-brand-text">
+          <h1>St. Martha</h1>
+          <p>Kinga na Tiba</p>
+        </div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0 align-items-lg-center gap-1">
+          <a href="index.html" class="nav-link nav-link-custom">Home</a>
+          <a href="about.html" class="nav-link nav-link-custom">About</a>
+          <a href="service.html" class="nav-link nav-link-custom">Service</a>
+          <a href="programs.html" class="nav-link nav-link-custom">Programs</a>
+            </div>
+          </div>
+          <a href="contact.html" class="nav-link nav-link-custom">Contact</a>
+          <a href="appointment.html" class="nav-link nav-link-custom nav-cta ms-2">
+            <i class="bi bi-calendar2-check me-1"></i> Book Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <svg viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <line x1="0" y1="200" x2="1440" y2="500" stroke="rgba(19,197,221,0.05)" stroke-width="1"/>
+      <line x1="0" y1="600" x2="1440" y2="100" stroke="rgba(19,197,221,0.04)" stroke-width="1"/>
+      <circle cx="1200" cy="200" r="300" stroke="rgba(19,197,221,0.04)" stroke-width="1" fill="none"/>
+      <circle cx="1200" cy="200" r="200" stroke="rgba(19,197,221,0.03)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-eyebrow">
+          <span class="live-badge"><span class="live-dot"></span> Open 24/7</span>
+          Kiminini, Trans Nzoia
+        </div>
+        <h1>Your Health Journey Begins with a Simple Question: <em>How Do You Feel Today?</em></h1>
+        <p class="hero-sub">St. Martha Hospital delivers compassionate, expert healthcare to our community — with modern technology, qualified professionals, and a heart for every patient.</p>
+        <div class="hero-actions">
+          <a href="about.html#about" class="btn-hero-primary">
+            <i class="bi bi-play-circle-fill"></i> Discover Our Care
+          </a>
+          <a href="appointment.html" class="btn-hero-outline">
+            <i class="bi bi-calendar2-check"></i> Book Appointment
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div>
+             
+            </div>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <div>
+            
+            </div>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="position-relative" style="padding: 24px 24px 0 0;">
+          <div class="hero-float-badge">
+            <div class="hero-float-icon"><i class="fas fa-user-md"></i></div>
+            <div class="hero-float-text">
+              <strong>Expert Specialists</strong>
+              <span>Qualified &amp; Caring</span>
+            </div>
+          </div>
+          <div class="hero-image-card">
+            <img src="img/About1.png" alt="St. Martha Hospital care" onerror="this.src='https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80'; this.onerror=null;">
+            <div class="hero-image-overlay">
+              <div class="hero-image-badge"><i class="bi bi-shield-check"></i> Trusted Since Day One</div>
+              <div class="hero-image-text">Professional healthcare, rooted in community values</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT / WHY CHOOSE US
+═══════════════════════════════════════════════ -->
+<section class="about-section section-py">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <div class="about-image-wrap">
+          <img class="about-img" src="img/shot.jpg" alt="St. Martha Hospital"
+            onerror="this.src='https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=80'; this.onerror=null;">
+          <div class="about-accent-card">
+            <div class="big-num">24/7</div>
+            <div class="big-label">Emergency &amp;<br>Round-the-Clock Care</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal reveal-delay-2">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">Reliable healthcare,<br>rooted in community.</h2>
+        <p class="section-body">Your journey to better health starts at St. Martha Hospital. Our dedicated professionals provide tailored care supported by modern medical technology and round-the-clock attention. We combine skill, empathy, and a welcoming environment to ensure every visit is comfortable, every treatment is effective, and every patient leaves feeling cared for and confident.</p>
+        <div class="features-grid">
+          <span class="feature-pill"><i class="fas fa-user-md"></i> Qualified Doctors</span>
+          <span class="feature-pill"><i class="fas fa-procedures"></i> Emergency Services</span>
+          <span class="feature-pill"><i class="fas fa-microscope"></i> Accurate Testing</span>
+          <span class="feature-pill"><i class="fas fa-ambulance"></i> On-Call Ambulance</span>
+          <span class="feature-pill"><i class="fas fa-baby"></i> Maternal Care</span>
+          <span class="feature-pill"><i class="fas fa-pills"></i> In-House Pharmacy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     APPOINTMENT BANNER
+═══════════════════════════════════════════════ -->
+<section class="appt-banner section-py">
+  <div class="container">
+    <div class="appt-content">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6 reveal">
+          <div class="section-label" style="color:rgba(19,197,221,0.8);">
+            <span>Appointment</span>
+          </div>
+          <h2 class="section-title" style="color:white;">Make an Appointment Today</h2>
+          <p style="color:rgba(255,255,255,0.65); font-size:16px; line-height:1.8; max-width:500px;">
+            Your health is our priority. With our streamlined appointment system, getting medical care is easier, faster, and more convenient for you and your family — whether it's a routine check-up, consultation, or follow-up visit.
+          </p>
+          <a href="appointment.html" class="btn-appt mt-4">
+            <i class="bi bi-calendar2-check"></i> Book Appointment
+          </a>
+        </div>
+        <div class="col-lg-6 reveal reveal-delay-2">
+          <div class="appt-card">
+            <p>Booking an appointment is simple. Fill in the form on our booking page with your details, preferred date, and the type of care you need. Our team will review your request and reach out to confirm.</p>
+            <p class="mt-3">We value your time and comfort, striving to provide a smooth, respectful, and confidential experience for every patient. Your wellbeing matters — and we are here to make sure you receive the support you deserve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROGRAMS PREVIEW
+═══════════════════════════════════════════════ -->
+<section class="programs-section section-py">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom: 48px;">
+      <div class="section-label" style="justify-content:center;">Health Programs</div>
+      <h2 class="section-title">Join Our Health Programs</h2>
+      <p class="section-body mx-auto">Stay proactive about your health. Participate in our workshops, vaccination drives, wellness campaigns, and community initiatives — designed to empower, protect, and uplift you and your family.</p>
+    </div>
+    <div class="programs-banner-wrap reveal reveal-delay-1">
+      <img src="img/programs-banner.png" alt="Health Programs"
+        onerror="this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80'; this.onerror=null;">
+      <div class="programs-overlay">
+        <a href="programs.html" class="btn-programs">
+          <i class="bi bi-arrow-right-circle-fill"></i> See All Programs
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     GLOBAL HEALTH ALERTS
+═══════════════════════════════════════════════ -->
+<section class="alerts-section" id="global-health-alerts">
+  <div class="container">
+    <div class="row align-items-end g-4 reveal">
+      <div class="col-lg-8">
+        <div class="section-label">Stay Informed</div>
+        <h2 class="section-title">Global Health Alerts</h2>
+        <p class="section-body">Stay informed about emerging diseases, recent outbreaks, and critical global health threats. Access timely insights, prevention tips, and trusted information to stay aware and protected.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <div style="color:rgba(255,255,255,0.4); font-size:13px; font-family:var(--font-mono);">Swipe or use arrows</div>
+      </div>
+    </div>
+
+    <div class="carousel-wrapper reveal reveal-delay-1">
+      <div class="carousel-track" id="alertTrack">
+
+        <div class="alert-card" style="background-image: url('img/covid19.jpg');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-virus"></i> Viral</div>
+            <h3>COVID-19</h3>
+            <p>Caused by the SARS-CoV-2 virus, COVID-19 spreads through droplets and can cause severe respiratory illness. Vaccination and masking remain key preventive measures.</p>
+            <a href="https://www.who.int/health-topics/coronavirus" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/monkey pox.png');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-exclamation-triangle"></i> Alert</div>
+            <h3>Monkeypox</h3>
+            <p>A viral disease causing fever, rash, and swollen lymph nodes. It can spread through close physical contact. Awareness and early detection are critical.</p>
+            <a href="https://www.who.int/news-room/fact-sheets/detail/monkeypox" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/eeb.png');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-biohazard"></i> Critical</div>
+            <h3>Ebola Virus</h3>
+            <p>A severe, often fatal illness transmitted to humans from wild animals, causing hemorrhagic fever. Immediate isolation and treatment are essential to survival.</p>
+            <a href="https://www.who.int/health-topics/ebola" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/zika.png');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-mosquito"></i> Vector</div>
+            <h3>Zika Virus</h3>
+            <p>Transmitted primarily by mosquitoes; can cause birth defects including microcephaly in newborns. Pregnant women are at particularly high risk.</p>
+            <a href="https://www.who.int/health-topics/zika-virus-infection" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/dengue fever.jpg');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-thermometer-full"></i> Fever</div>
+            <h3>Dengue Fever</h3>
+            <p>A mosquito-borne disease causing severe fever, rash, and joint pain. Severe dengue can be life-threatening without prompt medical care.</p>
+            <a href="https://www.who.int/health-topics/dengue-and-severe-dengue" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/Hepatitis.png');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-lungs"></i> Viral</div>
+            <h3>H1N1 / Swine Flu</h3>
+            <p>An influenza virus causing respiratory illness; caused a pandemic in 2009. Annual vaccination provides the best protection for high-risk individuals.</p>
+            <a href="https://www.who.int/health-topics/influenza" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/polioz.png');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-syringe"></i> Vaccine-preventable</div>
+            <h3>Polio</h3>
+            <p>A viral disease that can cause permanent paralysis. Vaccination is critical — near-eradication has been achieved through global immunization campaigns.</p>
+            <a href="https://www.who.int/health-topics/poliomyelitis" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/cholera.jpg');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-tint"></i> Waterborne</div>
+            <h3>Cholera</h3>
+            <p>A waterborne bacterial disease causing severe diarrhea and rapid dehydration. Access to clean water and sanitation is the most effective prevention.</p>
+            <a href="https://www.who.int/health-topics/cholera" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/Measles.jpg');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-child"></i> Contagious</div>
+            <h3>Measles</h3>
+            <p>A highly contagious viral infection causing fever and rash. Measles can be fatal, but two doses of the MMR vaccine provide strong, lasting protection.</p>
+            <a href="https://www.who.int/health-topics/measles" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/MERS-CoV.jpg');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-wind"></i> Respiratory</div>
+            <h3>MERS-CoV</h3>
+            <p>Middle East Respiratory Syndrome coronavirus causes severe respiratory illness. Transmitted primarily from camels; high case fatality rate.</p>
+            <a href="https://www.who.int/health-topics/mers-cov" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/rabis.png');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-paw"></i> Zoonotic</div>
+            <h3>Rabies</h3>
+            <p>A viral disease transmitted through animal bites — almost always fatal once symptoms appear. Immediate post-exposure vaccination is life-saving.</p>
+            <a href="https://www.who.int/health-topics/rabies" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="alert-card" style="background-image: url('img/SARS.png');">
+          <div class="alert-overlay">
+            <div class="alert-tag"><i class="fas fa-virus-slash"></i> Historical</div>
+            <h3>SARS</h3>
+            <p>Severe Acute Respiratory Syndrome; a coronavirus that caused a global outbreak in 2003. Rapid containment and infection control are essential measures.</p>
+            <a href="https://www.who.int/health-topics/severe-acute-respiratory-syndrome" target="_blank" class="btn-alert">Read WHO Guidance <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="carousel-controls reveal">
+      <div class="carousel-dots" id="alertDots"></div>
+      <div class="carousel-btns">
+        <button class="carousel-btn" id="alertPrev"><i class="bi bi-arrow-left"></i></button>
+        <button class="carousel-btn" id="alertNext"><i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ═══════════════════════════════════════════════
+     OUR IMPACT
+═══════════════════════════════════════════════ -->
+<section class="impact-section section-py">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:56px;">
+      <div class="section-label" style="justify-content:center;">Our Impact</div>
+      <h2 class="section-title">Our Impact So Far</h2>
+      <p class="section-body mx-auto">A growing legacy of care, compassion, and community transformation.</p>
+    </div>
+    <div class="impact-grid reveal reveal-delay-1">
+      <div class="impact-item">
+        <div class="impact-icon"><i class="fas fa-users"></i></div>
+        <div class="impact-num" data-target="3000" data-suffix="+">0</div>
+        <div class="impact-label">People Reached</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="impact-num" data-target="30" data-suffix="+">0</div>
+        <div class="impact-label">Youth Trained</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon"><i class="fas fa-hands-helping"></i></div>
+        <div class="impact-num" data-target="9" data-suffix="+">0</div>
+        <div class="impact-label">Community Programs</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-icon"><i class="fas fa-heart"></i></div>
+        <div class="impact-num" data-target="92" data-suffix="%">0</div>
+        <div class="impact-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Get In Touch</div>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-pin"></i> P.O. BOX 965 Kitale</p>
+            <p><i class="fas fa-map-marker-alt"></i> Kiminini, Trans Nzoia</p>
+            <p><i class="fas fa-envelope"></i> stmarthasmedicare@gmail.com</p>
+            <p><i class="fas fa-phone-alt"></i> +254 731 948 998</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Our Services</a></li>
+            <li><a href="contact.html"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Services</div>
+          <ul class="footer-links">
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> General Medicine</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Pediatrics</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Maternal Health</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Laboratory</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Emergency Care</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Pharmacy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Newsletter</div>
+          <div class="newsletter-input">
+            <input type="email" placeholder="Your email address">
+            <button>Sign Up</button>
+          </div>
+          <div style="margin-top:20px; font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:10px; letter-spacing:1px; text-transform:uppercase; font-family:var(--font-mono);">Follow Us</div>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/stmarthaknt/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://youtube.com/@stmarthaknt?si=e5D3UewJMH1UUvSJ" target="_blank"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; 2025 <a href="#">St. Martha Hospital</a>. All Rights Reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0" style="color:rgba(255,255,255,0.35);">Kinga na Tiba — Kiminini, Trans Nzoia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<a href="#" class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ─────────────────────────────────────────────
+   NAVBAR SCROLL
+───────────────────────────────────────────── */
+const navbar = document.getElementById('mainNavbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ─────────────────────────────────────────────
+   HEALTH ALERTS CAROUSEL
+───────────────────────────────────────────── */
+const track = document.getElementById('alertTrack');
+const slides = Array.from(track.children);
+const dotsContainer = document.getElementById('alertDots');
+let currentIndex = 0;
+let autoplayInterval;
+
+// Build dots
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.classList.add('carousel-dot');
+  if (i === 0) dot.classList.add('active');
+  dot.addEventListener('click', () => goTo(i));
+  dotsContainer.appendChild(dot);
+});
+
+function goTo(index) {
+  currentIndex = (index + slides.length) % slides.length;
+  track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  document.querySelectorAll('.carousel-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentIndex);
+  });
+}
+
+document.getElementById('alertPrev').addEventListener('click', () => { goTo(currentIndex - 1); resetAutoplay(); });
+document.getElementById('alertNext').addEventListener('click', () => { goTo(currentIndex + 1); resetAutoplay(); });
+
+function resetAutoplay() {
+  clearInterval(autoplayInterval);
+  autoplayInterval = setInterval(() => goTo(currentIndex + 1), 6000);
+}
+resetAutoplay();
+
+// Touch/swipe support
+let touchStartX = 0;
+track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+track.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) goTo(currentIndex + (diff > 0 ? 1 : -1));
+});
+
+/* ─────────────────────────────────────────────
+   IMPACT COUNTER ANIMATION
+───────────────────────────────────────────── */
+const impactObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      const nums = entry.target.querySelectorAll('.impact-num');
+      nums.forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        let start = 0;
+        const duration = 1800;
+        const startTime = performance.now();
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target) + suffix;
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+const impactSection = document.querySelector('.impact-grid');
+if (impactSection) impactObserver.observe(impactSection);
+
+/* ─────────────────────────────────────────────
+   DOCTOR SEARCH
+───────────────────────────────────────────── */
+const doctors = [
+  {
+    name: "Joy R. Ekumba",
+    department: "General Medicine",
+    specialty: "Internal Medicine Specialist",
+    bio: "Dr. Joy R. Ekumba is a compassionate and results-driven Internal Medicine Specialist dedicated to delivering patient-centered care with excellence and empathy. With extensive experience in managing acute and chronic conditions across outpatient, inpatient, and emergency settings, she has earned a reputation for clinical accuracy, strong decision-making, and holistic care.",
+    image: "img/team-3.JPG"
+  }
+];
+
+function openProfile(doc) {
+  document.getElementById('modalDocImg').src = doc.image;
+  document.getElementById('modalDocName').textContent = doc.name;
+  document.getElementById('modalDocSpecialty').textContent = doc.specialty;
+  document.getElementById('modalDocBio').textContent = doc.bio;
+  new bootstrap.Modal(document.getElementById('doctorProfileModal')).show();
+}
+
+function displayDoctors(list) {
+  const results = document.getElementById('doctor-results');
+  if (!list.length) {
+    results.innerHTML = '<p style="color:rgba(255,255,255,0.5); margin-top:20px; font-size:15px;">No doctors found. Try a different search.</p>';
+    return;
+  }
+  results.innerHTML = list.map(doc => `
+    <div class="doctor-result-card mt-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="${doc.image}" alt="${doc.name}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(doc.name)}&background=13C5DD&color=0B1E3D'">
+        <div class="doctor-info">
+          <h6>${doc.name}</h6>
+          <small>${doc.specialty}</small>
+          <span class="quote">"Better health begins with a single step — let's take it together."</span>
+        </div>
+      </div>
+      <div class="doctor-actions">
+        <button class="btn-doc-profile" onclick='openProfile(${JSON.stringify(doc)})'>Profile</button>
+        <button class="btn-doc-book" onclick="window.location.href='appointment.html'">Book</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const dept = document.getElementById('departmentSelect').value;
+  const kw = document.getElementById('keywordInput').value.toLowerCase().trim();
+  const filtered = doctors.filter(d => {
+    const matchDept = !dept || d.department === dept;
+    const matchKw = !kw || d.name.toLowerCase().includes(kw) || d.specialty.toLowerCase().includes(kw);
+    return matchDept && matchKw;
+  });
+  displayDoctors(filtered);
+});
+
+document.getElementById('keywordInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('searchBtn').click();
+});
+
+/* ─────────────────────────────────────────────
+   BACK TO TOP
+───────────────────────────────────────────── */
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('show', window.scrollY > 400);
+});
+backToTop.addEventListener('click', e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>

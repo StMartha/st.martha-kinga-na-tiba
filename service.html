@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Services — St. Martha Hospital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="St. Martha Hospital offers compassionate, affordable healthcare services in Kiminini, Trans Nzoia — including emergency care, maternity, lab testing, physiotherapy, mental health, and more.">
+  <link rel="shortcut icon" href="img/kli.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ── DESIGN TOKENS ──────────────────────────────────────────── */
+    :root {
+      --navy:       #0B1E3D;
+      --navy-mid:   #132B52;
+      --teal:       #13C5DD;
+      --teal-dark:  #0EA8BF;
+      --teal-pale:  #E4F9FC;
+      --gold:       #E8B84B;
+      --white:      #FFFFFF;
+      --off-white:  #F7F8FA;
+      --text:       #2D3A4A;
+      --muted:      #6B7A8D;
+      --border:     #DCE3EC;
+      --shadow:     0 8px 40px rgba(11,30,61,0.10);
+      --shadow-hover: 0 20px 60px rgba(11,30,61,0.18);
+      --radius:     14px;
+      --radius-lg:  22px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --transition:   all 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TOPBAR ─────────────────────────────────────────────────── */
+    .topbar { background: var(--navy); padding: 10px 0; font-size: 13px; }
+    .topbar a { color: rgba(255,255,255,.7); text-decoration: none; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px; }
+    .topbar a:hover { color: var(--teal); }
+    .topbar .sep { color: rgba(255,255,255,.2); margin: 0 14px; }
+    .topbar .socials { display: flex; gap: 10px; justify-content: flex-end; }
+    .topbar .socials a { width: 28px; height: 28px; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+    .topbar .socials a:hover { background: var(--teal); border-color: var(--teal); color: var(--navy); }
+
+    /* ── NAVBAR ─────────────────────────────────────────────────── */
+    .main-navbar { position: sticky; top: 0; z-index: 1000; background: var(--white); border-bottom: 1px solid var(--border); box-shadow: 0 2px 20px rgba(11,30,61,.06); transition: var(--transition); }
+    .main-navbar.scrolled { box-shadow: 0 4px 30px rgba(11,30,61,.13); }
+    .navbar-brand-text h1 { font-family: var(--font-display); font-size: 22px; color: var(--teal); line-height: 1; margin: 0; }
+    .navbar-brand-text p { font-family: var(--font-mono); font-size: 11px; color: var(--navy); letter-spacing: 1.5px; text-transform: uppercase; margin: 2px 0 0; }
+    .nav-link-custom { font-weight: 500; font-size: 14px; color: var(--navy) !important; padding: 8px 16px !important; border-radius: 8px; transition: var(--transition); position: relative; }
+    .nav-link-custom::after { content: ''; position: absolute; bottom: 2px; left: 16px; right: 16px; height: 2px; background: var(--teal); border-radius: 2px; transform: scaleX(0); transition: var(--transition); }
+    .nav-link-custom:hover::after, .nav-link-custom.active::after { transform: scaleX(1); }
+    .nav-link-custom:hover { color: var(--teal) !important; }
+    .nav-cta { background: var(--teal); color: var(--navy) !important; font-weight: 600; padding: 9px 22px !important; border-radius: 50px; }
+    .nav-cta:hover { background: var(--teal-dark) !important; }
+    .nav-cta::after { display: none; }
+    .dropdown-menu { border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px; }
+    .dropdown-item { border-radius: 8px; font-size: 14px; color: var(--text); padding: 8px 14px; transition: var(--transition); }
+    .dropdown-item:hover { background: var(--teal-pale); color: var(--teal-dark); }
+
+    /* ── PAGE HEADER ────────────────────────────────────────────── */
+    .page-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0E3060 100%);
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(19,197,221,.13) 0%, transparent 65%);
+    }
+    .page-header::after {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(232,184,75,.07) 0%, transparent 65%);
+    }
+    /* Subtle dot-grid texture */
+    .page-header .header-texture {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .page-header .container { position: relative; z-index: 2; }
+    .page-header-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--teal);
+      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+    }
+    .page-header-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--teal); }
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 900; color: var(--white);
+      line-height: 1.1; letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+    .page-header h1 em { font-style: italic; color: var(--teal); }
+    .page-header .lead-text {
+      font-size: 17px; line-height: 1.85;
+      color: rgba(255,255,255,.6); max-width: 540px;
+    }
+    .breadcrumb-bar {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,.45);
+      margin-bottom: 28px; font-family: var(--font-mono);
+    }
+    .breadcrumb-bar a { color: var(--teal); text-decoration: none; }
+    .breadcrumb-bar span { color: rgba(255,255,255,.25); }
+
+    /* ── HERO STATS STRIP ───────────────────────────────────────── */
+    /* A compact trust-signal strip just beneath the hero */
+    .hero-stats {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-stats-inner {
+      display: flex; flex-wrap: wrap;
+      padding: 0;
+    }
+    .hero-stat-item {
+      flex: 1; min-width: 160px;
+      padding: 26px 28px;
+      border-right: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-stat-item:last-child { border-right: none; }
+    @media(max-width: 767px) {
+      .hero-stat-item { border-right: none; border-bottom: 1px solid var(--border); min-width: 50%; }
+      .hero-stat-item:last-child { border-bottom: none; }
+    }
+    .hero-stat-icon {
+      width: 44px; height: 44px;
+      background: var(--teal-pale); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal-dark); font-size: 18px; flex-shrink: 0;
+    }
+    .hero-stat-label {
+      font-size: 13px; color: var(--muted); line-height: 1.3;
+      font-family: var(--font-mono); letter-spacing: .5px;
+    }
+    .hero-stat-value {
+      font-family: var(--font-display); font-size: 20px;
+      font-weight: 700; color: var(--navy); line-height: 1;
+    }
+
+    /* ── UTILITIES ──────────────────────────────────────────────── */
+    .section-label {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--teal-dark);
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .section-label::before { content: ''; width: 30px; height: 2px; background: var(--teal); border-radius: 2px; flex-shrink: 0; }
+    .section-title { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 42px); font-weight: 700; color: var(--navy); line-height: 1.2; letter-spacing: -.5px; margin-bottom: 16px; }
+    .section-body { font-size: 16px; line-height: 1.85; color: var(--muted); }
+    .section-py { padding: 96px 0; }
+
+    /* ── WHY CHOOSE US ──────────────────────────────────────────── */
+    /* New section: patient-centered values */
+    .why-section { background: var(--white); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 52px;
+    }
+    @media(max-width: 991px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 575px) { .why-grid { grid-template-columns: 1fr; } }
+    .why-card {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .why-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-dark));
+      transform: scaleX(0); transform-origin: center;
+      transition: var(--transition);
+    }
+    .why-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); background: var(--white); }
+    .why-card:hover::after { transform: scaleX(1); }
+    .why-icon {
+      width: 64px; height: 64px;
+      background: var(--teal-pale); border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: var(--teal-dark);
+      margin: 0 auto 20px;
+      transition: var(--transition);
+    }
+    .why-card:hover .why-icon { background: var(--teal); color: var(--white); }
+    .why-card h4 { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .why-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── SERVICES GRID ──────────────────────────────────────────── */
+    .services-section { background: var(--off-white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    @media(max-width: 991px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 575px) { .services-grid { grid-template-columns: 1fr; } }
+
+    .svc-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+    .svc-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-dark));
+      transform: scaleX(0); transform-origin: left;
+      transition: var(--transition);
+    }
+    .svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: transparent; }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-card.open { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(19,197,221,.12), var(--shadow-hover); }
+    .svc-card.open::before { transform: scaleX(1); }
+
+    .svc-icon {
+      width: 60px; height: 60px;
+      background: var(--teal-pale);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 23px; color: var(--teal-dark);
+      margin-bottom: 22px;
+      transition: var(--transition);
+    }
+    .svc-card:hover .svc-icon, .svc-card.open .svc-icon { background: var(--teal); color: var(--white); }
+
+    .svc-card h4 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .svc-card .svc-short { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+
+    .svc-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: 1.5px solid var(--border);
+      color: var(--navy); font-size: 13px; font-weight: 600;
+      padding: 7px 18px; border-radius: 50px;
+      cursor: pointer; transition: var(--transition);
+      font-family: var(--font-body);
+    }
+    .svc-toggle:hover, .svc-card.open .svc-toggle { background: var(--teal); border-color: var(--teal); color: var(--navy); }
+    .svc-toggle i { font-size: 11px; transition: var(--transition); }
+    .svc-card.open .svc-toggle i { transform: rotate(180deg); }
+
+    .svc-expanded {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height .45s cubic-bezier(.2,.9,.2,1), opacity .35s ease, margin .35s ease;
+      margin-top: 0;
+    }
+    .svc-card.open .svc-expanded { max-height: 500px; opacity: 1; margin-top: 22px; }
+    .svc-expanded-inner {
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      border-left: 3px solid var(--teal);
+    }
+    .svc-expanded-inner p { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 12px; }
+    .svc-expanded-inner ul { list-style: none; padding: 0; margin: 0; }
+    .svc-expanded-inner ul li {
+      font-size: 13px; color: var(--text);
+      padding: 5px 0;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .svc-expanded-inner ul li::before { content: '→'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+
+    /* ── APPROACH SECTION ───────────────────────────────────────── */
+    /* "Our Approach to Care" — optional nice-to-have */
+    .approach-section { background: var(--navy); position: relative; overflow: hidden; }
+    .approach-section::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(19,197,221,.10) 0%, transparent 70%);
+    }
+    .approach-section::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(232,184,75,.06) 0%, transparent 70%);
+    }
+    .approach-inner { position: relative; z-index: 2; }
+    .approach-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 52px;
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    @media(max-width: 991px) { .approach-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 575px) { .approach-steps { grid-template-columns: 1fr; } }
+    .approach-step {
+      background: rgba(255,255,255,.03);
+      padding: 40px 32px;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .approach-step:hover { background: rgba(19,197,221,.06); }
+    .approach-num {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px;
+      color: var(--teal); text-transform: uppercase; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .approach-num::before { content: '0'; }
+    .approach-step h4 { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: white; margin-bottom: 12px; }
+    .approach-step p { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.75; }
+
+    /* ── FAQ ACCORDION ──────────────────────────────────────────── */
+    .faq-section { background: var(--off-white); }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item:hover { box-shadow: var(--shadow); }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-weight: 600; font-size: 15px; color: var(--navy);
+      gap: 12px;
+      user-select: none;
+      transition: var(--transition);
+    }
+    .faq-question:hover { color: var(--teal-dark); }
+    .faq-question i { font-size: 13px; flex-shrink: 0; transition: var(--transition); color: var(--teal-dark); }
+    .faq-item.open .faq-question i { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height .4s cubic-bezier(.2,.9,.2,1), opacity .3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; opacity: 1; }
+    .faq-answer-inner {
+      padding: 0 24px 22px;
+      font-size: 14px; color: var(--muted); line-height: 1.8;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* ── TESTIMONIALS PLACEHOLDER ──────────────────────────────── */
+    .testimonials-section { background: var(--white); }
+    .testimonial-placeholder {
+      background: var(--off-white);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 56px 32px;
+      text-align: center;
+    }
+    .testimonial-placeholder .placeholder-icon { font-size: 40px; color: var(--border); margin-bottom: 16px; }
+    .testimonial-placeholder p { font-size: 15px; color: var(--muted); max-width: 400px; margin: 0 auto; line-height: 1.7; }
+    .testimonial-placeholder .placeholder-label {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--teal-dark);
+      margin-bottom: 12px;
+    }
+
+    /* ── APPOINTMENT BANNER ──────────────────────────────────────── */
+    .appt-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0E3060 100%);
+      position: relative; overflow: hidden;
+    }
+    .appt-banner::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(19,197,221,.15) 0%, transparent 70%);
+    }
+    .appt-content { position: relative; z-index: 2; }
+    .appt-extra { overflow: hidden; max-height: 0; opacity: 0; transition: max-height .5s ease, opacity .4s ease, margin .4s ease; }
+    .appt-extra.open { max-height: 500px; opacity: 1; margin-top: 20px; }
+    .appt-extra p { font-size: 15px; color: rgba(255,255,255,.7); line-height: 1.8; margin-bottom: 12px; }
+
+    .btn-appt-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--teal); color: var(--navy);
+      font-weight: 700; font-size: 15px; padding: 14px 32px;
+      border-radius: 50px; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: var(--transition); font-family: var(--font-body);
+    }
+    .btn-appt-primary:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(19,197,221,.3); color: var(--navy); }
+    .btn-appt-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: white;
+      font-weight: 600; font-size: 15px; padding: 14px 32px;
+      border-radius: 50px; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,.3);
+      cursor: pointer; transition: var(--transition); font-family: var(--font-body);
+    }
+    .btn-appt-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* ── CALENDAR SECTION ────────────────────────────────────────── */
+    .calendar-section { background: var(--white); }
+    .calendar-wrap { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-hover); border: 1px solid var(--border); }
+    .calendar-wrap iframe { display: block; width: 100%; height: 580px; border: 0; }
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    .footer { background: var(--navy); color: rgba(255,255,255,.65); }
+    .footer-main { padding: 80px 0 48px; }
+    .footer-heading {
+      font-family: var(--font-display); font-size: 16px; font-weight: 700;
+      color: white; text-transform: uppercase; letter-spacing: 1px;
+      padding-bottom: 12px; border-bottom: 2px solid var(--teal);
+      margin-bottom: 24px; display: inline-block;
+    }
+    .footer-contact p { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
+    .footer-contact i { color: var(--teal); margin-top: 2px; flex-shrink: 0; }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: rgba(255,255,255,.6); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: var(--transition); }
+    .footer-links a i { color: var(--teal); font-size: 12px; }
+    .footer-links a:hover { color: var(--teal); padding-left: 4px; }
+    .newsletter-input { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+    .newsletter-input input { flex: 1; background: rgba(255,255,255,.06); border: none; padding: 12px 16px; color: white; font-size: 14px; outline: none; }
+    .newsletter-input input::placeholder { color: rgba(255,255,255,.3); }
+    .newsletter-input button { background: var(--teal); border: none; color: var(--navy); font-weight: 700; padding: 12px 20px; cursor: pointer; font-size: 14px; transition: var(--transition); }
+    .newsletter-input button:hover { background: var(--gold); }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .footer-social a { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.6); font-size: 14px; text-decoration: none; transition: var(--transition); }
+    .footer-social a:hover { background: var(--teal); border-color: var(--teal); color: var(--navy); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 20px 0; font-size: 13px; }
+    .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+    /* ── SCROLL REVEAL ───────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+    .reveal-delay-6 { transition-delay: .6s; }
+
+    /* ── BACK TO TOP ─────────────────────────────────────────────── */
+    .back-to-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 46px; height: 46px;
+      background: var(--teal); color: var(--navy);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(19,197,221,.4);
+      opacity: 0; transform: translateY(20px);
+      transition: var(--transition); z-index: 999;
+    }
+    .back-to-top.show { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--navy); color: var(--teal); }
+  </style>
+</head>
+<body>
+
+<!-- ── TOPBAR ─────────────────────────────────────────────────────── -->
+<div class="topbar d-none d-lg-block">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center gap-1">
+          <a href="tel:+254731948998"><i class="bi bi-telephone"></i> +254 731 948 998</a>
+          <span class="sep">|</span>
+          <a href="mailto:stmarthasmedicare@gmail.com"><i class="bi bi-envelope"></i> stmarthasmedicare@gmail.com</a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="socials">
+          <a href="https://www.facebook.com/stmarthaknt/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://youtube.com/@stmarthaknt?si=yd3JQ_eJIdtj_wxj" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────────────── -->
+<div class="main-navbar" id="mainNavbar">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Main navigation">
+      <a href="index.html" class="navbar-brand d-flex align-items-center" style="gap:14px;text-decoration:none">
+        <img src="img/logo4.png" alt="St. Martha Hospital logo" style="height:90px" loading="lazy">
+        <div class="navbar-brand-text"><h1>St. Martha</h1><p>Kinga na Tiba</p></div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0 align-items-lg-center gap-1">
+          <a href="index.html" class="nav-link nav-link-custom">Home</a>
+          <a href="about.html" class="nav-link nav-link-custom">About</a>
+          <a href="service.html" class="nav-link nav-link-custom active" aria-current="page">Service</a>
+          <a href="programs.html" class="nav-link nav-link-custom">Programs</a>
+          <a href="contact.html" class="nav-link nav-link-custom">Contact</a>
+          <a href="appointment.html" class="nav-link nav-link-custom nav-cta ms-2">
+            <i class="bi bi-calendar2-check me-1"></i> Book Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- ── PAGE HEADER ────────────────────────────────────────────────── -->
+<section class="page-header" aria-label="Services page header">
+  <div class="header-texture" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span style="color:rgba(255,255,255,.6)">Services</span>
+    </nav>
+    <div class="page-header-eyebrow" aria-hidden="true">What We Offer</div>
+    <h1>Care That Puts<br><em>You First.</em></h1>
+    <p class="lead-text">Compassionate, professional healthcare services delivered with honesty, warmth, and dedication — right here in your community.</p>
+  </div>
+</section>
+
+<!-- ── TRUST STATS STRIP ──────────────────────────────────────────── -->
+<!-- Grounding trust signals that reflect realistic scale -->
+<div class="hero-stats" aria-label="At a glance">
+  <div class="container px-0">
+    <div class="hero-stats-inner">
+      <div class="hero-stat-item">
+        <div class="hero-stat-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+        <div>
+          <div class="hero-stat-value">24 / 7</div>
+          <div class="hero-stat-label">Emergency Response</div>
+        </div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-icon"><i class="bi bi-heart-pulse" aria-hidden="true"></i></div>
+        <div>
+          <div class="hero-stat-value">10+</div>
+          <div class="hero-stat-label">Healthcare Services</div>
+        </div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+        <div>
+          <div class="hero-stat-value">Qualified</div>
+          <div class="hero-stat-label">Professional Team</div>
+        </div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
+        <div>
+          <div class="hero-stat-value">Community</div>
+          <div class="hero-stat-label">Centered Care</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WHY CHOOSE ST. MARTHA ──────────────────────────────────────── -->
+<!-- New section: focused on honest, patient-centered values -->
+<section class="why-section section-py" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="row align-items-end g-4 reveal" style="margin-bottom:0">
+      <div class="col-lg-6">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title" id="why-heading">Healthcare Rooted in<br>Compassion &amp; Community</h2>
+      </div>
+      <div class="col-lg-6">
+        <p class="section-body">At St. Martha Hospital, we believe every person deserves respectful, honest care — regardless of their circumstances. We're growing, learning, and committed to being a healthcare home you can rely on.</p>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i></div>
+        <h4>Compassionate Care</h4>
+        <p>We treat every patient with kindness, patience, and dignity — because healthcare is deeply personal.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon"><i class="fas fa-coins" aria-hidden="true"></i></div>
+        <h4>Affordable &amp; Accessible</h4>
+        <p>We are committed to providing quality care that is reasonably priced and accessible to every member of our community.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon"><i class="fas fa-user-md" aria-hidden="true"></i></div>
+        <h4>Qualified Professionals</h4>
+        <p>Our team of qualified doctors, nurses, and support staff uphold high standards of professionalism in every interaction.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <div class="why-icon"><i class="fas fa-seedling" aria-hidden="true"></i></div>
+        <h4>Growing Excellence</h4>
+        <p>We are a hospital on the rise — continually improving our services, facilities, and skills to serve you better every day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES GRID ──────────────────────────────────────────────── -->
+<!--
+  Content changes applied per brief:
+  - REMOVED: 24/7 Ambulance, Dental Care
+  - UPDATED: Emergency Care (no trauma-center language)
+  - RENAMED + UPDATED: Operation → "Minor Procedures & Surgical Care"
+  - RENAMED + UPDATED: Maternity & Child Care → "Maternity & Women's Care" (no delivery claims)
+  - KEPT & MODERNIZED: remaining 7 services
+-->
+<section class="services-section section-py" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:58px">
+      <div class="section-label" style="justify-content:center">Our Services</div>
+      <h2 class="section-title" id="services-heading">Everything You Need,<br>Close to Home</h2>
+      <p class="section-body mx-auto" style="max-width:520px">Select any card to learn more about that service. We offer a focused range of healthcare services delivered with skill and genuine care.</p>
+    </div>
+
+    <div class="services-grid" id="servicesGrid">
+
+      <!-- 1. EMERGENCY CARE — updated: no "advanced unit" or trauma-center claims -->
+      <div class="svc-card reveal reveal-delay-1" data-key="emergency">
+        <div class="svc-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+        <h4>Emergency Care</h4>
+        <p class="svc-short">Prompt emergency and urgent medical care delivered with professionalism and compassion when patients need immediate support.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-emergency">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-emergency" role="region">
+          <div class="svc-expanded-inner">
+            <p>Whether it's an unexpected illness or a sudden injury, our team responds quickly to assess, stabilize, and guide you toward the right care — with clear communication every step of the way.</p>
+            <ul>
+              <li>Prompt triage and urgent assessment</li>
+              <li>Initial stabilization and supportive care</li>
+              <li>Timely referral to specialist services when needed</li>
+              <li>Open around the clock for urgent needs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MINOR PROCEDURES & SURGICAL CARE — renamed from "Operation & Surgery" -->
+      <div class="svc-card reveal reveal-delay-2" data-key="surgery">
+        <div class="svc-icon"><i class="fas fa-procedures" aria-hidden="true"></i></div>
+        <h4>Minor Procedures &amp; Surgical Care</h4>
+        <p class="svc-short">Safe minor surgical procedures and medical interventions performed by qualified healthcare professionals in a clean, carefully monitored environment.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-surgery">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-surgery" role="region">
+          <div class="svc-expanded-inner">
+            <p>Our team handles a range of minor procedures with thoroughness and care, ensuring patients feel informed, comfortable, and well-supported throughout their treatment and recovery.</p>
+            <ul>
+              <li>Wound care and dressing procedures</li>
+              <li>Minor surgical interventions</li>
+              <li>Pre-procedure assessment and counselling</li>
+              <li>Follow-up care and recovery guidance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. OUTDOOR CHECKUP — kept & modernized -->
+      <div class="svc-card reveal reveal-delay-3" data-key="outdoor">
+        <div class="svc-icon"><i class="fas fa-stethoscope" aria-hidden="true"></i></div>
+        <h4>Outdoor Checkup</h4>
+        <p class="svc-short">Convenient outpatient consultations and preventive health screenings to keep you informed about your health and support early detection.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-outdoor">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-outdoor" role="region">
+          <div class="svc-expanded-inner">
+            <p>Routine visits are one of the most effective ways to stay ahead of health concerns. Our outpatient team offers thorough, unhurried consultations in a welcoming environment.</p>
+            <ul>
+              <li>General health assessments and physical exams</li>
+              <li>Preventive screenings and health education</li>
+              <li>Chronic condition monitoring and follow-up</li>
+              <li>Referral and care coordination</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. MEDICINE & PHARMACY — kept & modernized -->
+      <div class="svc-card reveal reveal-delay-1" data-key="pharmacy">
+        <div class="svc-icon"><i class="fas fa-pills" aria-hidden="true"></i></div>
+        <h4>Medicine &amp; Pharmacy</h4>
+        <p class="svc-short">An in-house pharmacy stocked with authentic medicines and staffed by knowledgeable professionals who ensure safe, accurate dispensing.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-pharmacy">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-pharmacy" role="region">
+          <div class="svc-expanded-inner">
+            <p>Having a pharmacy on-site means you can access your prescribed medications immediately after your consultation, with professional guidance on correct use.</p>
+            <ul>
+              <li>Quality medicines and essential supplies</li>
+              <li>Prescription dispensing with counselling</li>
+              <li>Medication guidance and safety advice</li>
+              <li>Availability of common over-the-counter items</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. BLOOD TESTING — kept & modernized -->
+      <div class="svc-card reveal reveal-delay-2" data-key="blood">
+        <div class="svc-icon"><i class="fas fa-vials" aria-hidden="true"></i></div>
+        <h4>Blood Testing &amp; Laboratory</h4>
+        <p class="svc-short">Reliable in-house laboratory diagnostics that support accurate clinical decisions and help your doctor understand your health picture clearly.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-blood">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-blood" role="region">
+          <div class="svc-expanded-inner">
+            <p>Our laboratory handles samples carefully and professionally, providing results that clinicians use to guide your treatment plan with confidence.</p>
+            <ul>
+              <li>Routine haematology and biochemistry panels</li>
+              <li>Infection screening and urinalysis</li>
+              <li>Diagnostic support for chronic conditions</li>
+              <li>Careful sample handling and result reporting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. MATERNITY & WOMEN'S CARE — renamed; NO delivery/labor claims -->
+      <div class="svc-card reveal reveal-delay-3" data-key="maternity">
+        <div class="svc-icon"><i class="fas fa-female" aria-hidden="true"></i></div>
+        <h4>Maternity &amp; Women's Care</h4>
+        <p class="svc-short">Compassionate maternal and women's healthcare including prenatal guidance, postnatal support, and wellness consultations through every stage of life.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-maternity">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-maternity" role="region">
+          <div class="svc-expanded-inner">
+            <p>We walk alongside mothers and women at important milestones — offering guidance, monitoring, and education in a safe and supportive space.</p>
+            <ul>
+              <li>Antenatal consultations and maternal monitoring</li>
+              <li>Postnatal check-ups and recovery support</li>
+              <li>Breastfeeding guidance and newborn follow-up</li>
+              <li>Women's health education and wellness consultations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. PHYSIOTHERAPY & REHAB — kept & modernized -->
+      <div class="svc-card reveal reveal-delay-1" data-key="physio">
+        <div class="svc-icon"><i class="fas fa-walking" aria-hidden="true"></i></div>
+        <h4>Physiotherapy &amp; Rehab</h4>
+        <p class="svc-short">Personalized rehabilitation support to help restore movement, manage pain, and rebuild strength at a pace that works for your recovery.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-physio">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-physio" role="region">
+          <div class="svc-expanded-inner">
+            <p>Our physiotherapy approach is patient-led and focused on practical recovery — helping you regain confidence in your body through guided therapy and exercise.</p>
+            <ul>
+              <li>Post-procedure and recovery rehabilitation</li>
+              <li>Musculoskeletal and sports injury care</li>
+              <li>Pain management and mobility exercises</li>
+              <li>Ongoing support and home exercise guidance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. VACCINATION & IMMUNIZATION — kept & modernized -->
+      <div class="svc-card reveal reveal-delay-2" data-key="vaccine">
+        <div class="svc-icon"><i class="fas fa-syringe" aria-hidden="true"></i></div>
+        <h4>Vaccination &amp; Immunization</h4>
+        <p class="svc-short">Safe and timely immunization services protecting individuals, children, and families against preventable diseases throughout all stages of life.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-vaccine">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-vaccine" role="region">
+          <div class="svc-expanded-inner">
+            <p>Vaccination is one of the most powerful tools in preventive healthcare. We offer scheduled immunization services for all age groups in a calm, professional setting.</p>
+            <ul>
+              <li>Childhood immunization schedules</li>
+              <li>Seasonal flu and travel vaccines</li>
+              <li>Adult and catch-up immunizations</li>
+              <li>Vaccine counselling and immunization records</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. MENTAL HEALTH & COUNSELING — kept & modernized -->
+      <div class="svc-card reveal reveal-delay-3" data-key="mental">
+        <div class="svc-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+        <h4>Mental Health &amp; Counseling</h4>
+        <p class="svc-short">Private, non-judgmental mental health support to help you process difficult times — with empathy, professionalism, and genuine care for your wellbeing.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-mental">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-mental" role="region">
+          <div class="svc-expanded-inner">
+            <p>Mental health matters just as much as physical health. We offer a safe, confidential space for individuals and families to seek support and begin healing.</p>
+            <ul>
+              <li>Individual and family counseling sessions</li>
+              <li>Stress, anxiety, and grief support</li>
+              <li>Mental wellness assessments</li>
+              <li>Referral to specialist psychiatric services when needed</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. SPECIALIST CLINICS — kept & modernized -->
+      <div class="svc-card reveal reveal-delay-1" data-key="specialist">
+        <div class="svc-icon"><i class="fas fa-clinic-medical" aria-hidden="true"></i></div>
+        <h4>Specialist Clinics</h4>
+        <p class="svc-short">Targeted specialist consultations giving patients access to focused medical expertise in selected disciplines, scheduled regularly at our hospital.</p>
+        <button class="svc-toggle" aria-expanded="false" aria-controls="expand-specialist">
+          <span class="btn-text">Learn More</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="svc-expanded" id="expand-specialist" role="region">
+          <div class="svc-expanded-inner">
+            <p>Our scheduled specialist clinics bring expert care closer to home, reducing the need for long-distance travel while maintaining quality consultations and follow-up.</p>
+            <ul>
+              <li>Cardiology and respiratory consultations</li>
+              <li>ENT, dermatology, and endocrinology sessions</li>
+              <li>Ophthalmology and orthopaedic clinics</li>
+              <li>Coordinated referrals and further investigations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /services-grid -->
+  </div>
+</section>
+
+<!-- ── OUR APPROACH TO CARE ───────────────────────────────────────── -->
+<!-- Optional nice-to-have: patient-centered values -->
+<section class="approach-section section-py" aria-labelledby="approach-heading">
+  <div class="container">
+    <div class="approach-inner">
+      <div class="row align-items-end g-4 reveal">
+        <div class="col-lg-6">
+          <div class="section-label" style="color:rgba(19,197,221,.8)">Our Approach</div>
+          <h2 class="section-title" id="approach-heading" style="color:white">How We Deliver Care</h2>
+        </div>
+        <div class="col-lg-6">
+          <p style="font-size:15px;color:rgba(255,255,255,.55);line-height:1.85">From the moment you arrive to the moment you leave, our process is designed around one thing: making you feel heard, safe, and well cared for.</p>
+        </div>
+      </div>
+
+      <div class="approach-steps reveal reveal-delay-2">
+        <div class="approach-step">
+          <div class="approach-num">1</div>
+          <h4>You Arrive</h4>
+          <p>We receive you with warmth. Triage or reception guides you quickly, with minimum wait and maximum dignity.</p>
+        </div>
+        <div class="approach-step">
+          <div class="approach-num">2</div>
+          <h4>We Listen</h4>
+          <p>Your doctor or clinician takes time to understand your symptoms, history, and concerns — because context matters.</p>
+        </div>
+        <div class="approach-step">
+          <div class="approach-num">3</div>
+          <h4>We Act Clearly</h4>
+          <p>A clear care plan is communicated to you. Treatment, tests, or referrals are arranged with your understanding and consent.</p>
+        </div>
+        <div class="approach-step">
+          <div class="approach-num">4</div>
+          <h4>We Follow Through</h4>
+          <p>Follow-up care, results, and ongoing support mean we stay with you even after your visit ends.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ACCORDION ──────────────────────────────────────────────── -->
+<!-- Practical patient questions — builds trust and reduces friction -->
+<section class="faq-section section-py" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-4 reveal">
+        <div class="section-label">FAQs</div>
+        <h2 class="section-title" id="faq-heading">Common Questions</h2>
+        <p class="section-body">We want you to feel confident before you visit us. Here are answers to questions we hear most often.</p>
+        <a href="contact.html" class="btn-appt-primary d-inline-flex mt-4" style="text-decoration:none">
+          <i class="bi bi-chat-dots"></i> Ask Us Directly
+        </a>
+      </div>
+      <div class="col-lg-8 reveal reveal-delay-2">
+
+        <div class="faq-item" role="region" aria-labelledby="faq-q1">
+          <div class="faq-question" id="faq-q1" tabindex="0" role="button" aria-expanded="false">
+            Do I need an appointment to be seen?
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              For general outpatient consultations, appointments are encouraged to reduce waiting time — but walk-ins are welcome. For urgent and emergency matters, please come in immediately at any hour.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="region" aria-labelledby="faq-q2">
+          <div class="faq-question" id="faq-q2" tabindex="0" role="button" aria-expanded="false">
+            Does St. Martha Hospital perform deliveries?
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              At this time, our Maternity &amp; Women's Care services are focused on antenatal consultations, postnatal support, maternal wellness, and women's health education. We do not currently perform deliveries, but we offer a structured referral pathway to ensure safe and timely transfer to appropriate facilities.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="region" aria-labelledby="faq-q3">
+          <div class="faq-question" id="faq-q3" tabindex="0" role="button" aria-expanded="false">
+            What types of surgery does the hospital offer?
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We specialize in minor procedures and surgical care — such as wound management, dressings, and minor surgical interventions. We do not perform major or complex surgeries. Where necessary, our team will guide you to the right referral facility.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="region" aria-labelledby="faq-q4">
+          <div class="faq-question" id="faq-q4" tabindex="0" role="button" aria-expanded="false">
+            Is mental health counseling confidential?
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Absolutely. Confidentiality is a cornerstone of our counseling service. Your sessions, disclosures, and care plans are private, and our team upholds professional ethics at all times.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="region" aria-labelledby="faq-q5">
+          <div class="faq-question" id="faq-q5" tabindex="0" role="button" aria-expanded="false">
+            How do I book a specialist clinic appointment?
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Specialist clinics run on scheduled days. To book a session, please call us on <strong>+254 731 948 998</strong> or visit our contact page to send a message. Our team will share the next available date for the specialty you need.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" role="region" aria-labelledby="faq-q6">
+          <div class="faq-question" id="faq-q6" tabindex="0" role="button" aria-expanded="false">
+            What should I bring to my appointment?
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Please bring your national ID or patient card, any previous medical records or test results, your current medications list, and your NHIF card if applicable. For first visits, arriving 10–15 minutes early helps with registration.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS PLACEHOLDER ───────────────────────────────────── -->
+<!-- Placeholder ready for real patient testimonials when available -->
+<section class="testimonials-section section-py" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px">
+      <div class="section-label" style="justify-content:center">Patient Stories</div>
+      <h2 class="section-title" id="testimonials-heading">What Our Patients Say</h2>
+      <p class="section-body mx-auto" style="max-width:460px">Real experiences from the people we serve are the best reflection of our care. Testimonials coming soon.</p>
+    </div>
+    <div class="testimonial-placeholder reveal reveal-delay-1">
+      <div class="placeholder-icon"><i class="bi bi-chat-quote" aria-hidden="true"></i></div>
+      <div class="placeholder-label">Patient Testimonials</div>
+      <p>We are collecting stories from our patients to share here. If you've been cared for at St. Martha and would like to share your experience, please reach out to us.</p>
+      <a href="contact.html" class="btn-appt-primary d-inline-flex mt-4" style="text-decoration:none">
+        <i class="bi bi-envelope"></i> Share Your Story
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── APPOINTMENT BANNER ──────────────────────────────────────────── -->
+<section class="appt-banner section-py" aria-labelledby="appt-heading">
+  <div class="container">
+    <div class="appt-content">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-7 reveal">
+          <div class="section-label" style="color:rgba(19,197,221,.8)">Appointments</div>
+          <h2 class="section-title" id="appt-heading" style="color:white">Ready to Take the<br>Next Step for Your Health?</h2>
+          <p style="color:rgba(255,255,255,.65);font-size:16px;line-height:1.85;margin-bottom:8px">
+            Scheduling a visit is simple. Whether you need a routine checkup, a specialist consultation, or urgent care — we're here and ready to help.
+          </p>
+          <div class="appt-extra" id="apptExtra">
+            <p>We offer walk-ins for urgent needs and scheduled appointments for consultations and specialist clinics. You can book by phone, through our contact form, or simply walk in during opening hours.</p>
+            <p>To book via our website, head to the <strong style="color:var(--teal)">Contact</strong> page and send us a message selecting <em>Appointment</em> as the message type. Our team will confirm your visit and provide any guidance you need before arriving.</p>
+          </div>
+          <div class="d-flex gap-3 mt-4 flex-wrap">
+            <button class="btn-appt-outline" id="readMoreBtn" aria-expanded="false">
+              <i class="bi bi-plus-circle" id="readMoreIcon" aria-hidden="true"></i>
+              <span id="readMoreText">How to Book</span>
+            </button>
+            <a href="contact.html" class="btn-appt-primary">
+              <i class="bi bi-calendar2-check" aria-hidden="true"></i> Book Now
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5 reveal reveal-delay-2">
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:36px;backdrop-filter:blur(12px)">
+            <div style="display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;align-items:center;gap:16px">
+                <div style="width:50px;height:50px;background:rgba(19,197,221,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:21px;flex-shrink:0">
+                  <i class="bi bi-clock" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div style="color:white;font-weight:600;font-size:15px">Open 24 Hours</div>
+                  <div style="color:rgba(255,255,255,.5);font-size:13px">Emergency services always available</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px">
+                <div style="width:50px;height:50px;background:rgba(19,197,221,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:21px;flex-shrink:0">
+                  <i class="bi bi-shield-check" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div style="color:white;font-weight:600;font-size:15px">Confidential &amp; Respectful</div>
+                  <div style="color:rgba(255,255,255,.5);font-size:13px">Your privacy is always our priority</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px">
+                <div style="width:50px;height:50px;background:rgba(19,197,221,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:21px;flex-shrink:0">
+                  <i class="bi bi-telephone" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <div style="color:white;font-weight:600;font-size:15px">+254 731 948 998</div>
+                  <div style="color:rgba(255,255,255,.5);font-size:13px">Call us to book or ask anything</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HEALTH EVENTS CALENDAR ─────────────────────────────────────── -->
+<section class="calendar-section section-py" aria-labelledby="calendar-heading">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:48px">
+      <div class="section-label" style="justify-content:center">Stay Updated</div>
+      <h2 class="section-title" id="calendar-heading">Local Health Events</h2>
+      <p class="section-body mx-auto" style="max-width:520px">Stay informed about upcoming health drives, vaccination days, workshops, and community outreach programmes hosted by St. Martha Hospital.</p>
+    </div>
+    <div class="calendar-wrap reveal reveal-delay-1">
+      <iframe
+        src="https://calendar.google.com/calendar/embed?src=375156095fc6ebb404f6366b45a6e9e4f9dbaa459378f8a9e0cbefa530738eb4%40group.calendar.google.com&ctz=UTC"
+        title="St. Martha Hospital Health Events Calendar"
+        loading="lazy"
+        scrolling="no">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer class="footer" aria-label="Site footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Get In Touch</div>
+          <address class="footer-contact" style="font-style:normal">
+            <p><i class="fas fa-map-pin" aria-hidden="true"></i> P.O. BOX 965 Kitale</p>
+            <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Kiminini, Trans Nzoia</p>
+            <p><i class="fas fa-envelope" aria-hidden="true"></i> stmarthasmedicare@gmail.com</p>
+            <p><i class="fas fa-phone-alt" aria-hidden="true"></i> +254 731 948 998</p>
+          </address>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-angle-right" aria-hidden="true"></i> About Us</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Our Services</a></li>
+            <li><a href="programs.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Programs</a></li>
+            <li><a href="contact.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Services</div>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-angle-right" aria-hidden="true"></i> Emergency Care</a></li>
+            <li><a href="#"><i class="fas fa-angle-right" aria-hidden="true"></i> Maternity &amp; Women's Care</a></li>
+            <li><a href="#"><i class="fas fa-angle-right" aria-hidden="true"></i> Blood Testing</a></li>
+            <li><a href="#"><i class="fas fa-angle-right" aria-hidden="true"></i> Mental Health</a></li>
+            <li><a href="#"><i class="fas fa-angle-right" aria-hidden="true"></i> Vaccination</a></li>
+            <li><a href="#"><i class="fas fa-angle-right" aria-hidden="true"></i> Specialist Clinics</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Newsletter</div>
+          <div class="newsletter-input" role="form" aria-label="Newsletter signup">
+            <input type="email" placeholder="Your email address" aria-label="Email address">
+            <button type="button">Sign Up</button>
+          </div>
+          <div style="margin-top:20px;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:var(--font-mono);margin-bottom:10px">Follow Us</div>
+          <nav class="footer-social" aria-label="Social media links">
+            <a href="https://www.facebook.com/stmarthaknt/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://youtube.com/@stmarthaknt?si=e5D3UewJMH1UUvSJ" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; 2025 <a href="index.html">St. Martha Hospital</a>. All Rights Reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0" style="color:rgba(255,255,255,.3)">Kinga na Tiba — Kiminini, Trans Nzoia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── BACK TO TOP ────────────────────────────────────────────────── -->
+<a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────────────── -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ── NAVBAR SCROLL SHADOW ───────────────────────────────────────── */
+const navbar = document.getElementById('mainNavbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+/* ── SCROLL REVEAL (IntersectionObserver) ───────────────────────── */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      revealObserver.unobserve(e.target); // unobserve after reveal for performance
+    }
+  });
+}, { threshold: 0.10 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ── SERVICE CARD EXPAND/COLLAPSE ───────────────────────────────── */
+document.querySelectorAll('.svc-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.svc-card');
+    const isOpen = card.classList.contains('open');
+
+    // Close all open cards
+    document.querySelectorAll('.svc-card.open').forEach(c => {
+      c.classList.remove('open');
+      const t = c.querySelector('.svc-toggle');
+      t.querySelector('.btn-text').textContent = 'Learn More';
+      t.setAttribute('aria-expanded', 'false');
+    });
+
+    if (!isOpen) {
+      card.classList.add('open');
+      btn.querySelector('.btn-text').textContent = 'Show Less';
+      btn.setAttribute('aria-expanded', 'true');
+      // Smooth scroll to keep card in view
+      setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300);
+    }
+  });
+});
+
+/* ── FAQ ACCORDION ──────────────────────────────────────────────── */
+document.querySelectorAll('.faq-question').forEach(q => {
+  // Support both click and keyboard (Enter/Space)
+  const toggle = () => {
+    const item = q.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      q.setAttribute('aria-expanded', 'true');
+    }
+  };
+
+  q.addEventListener('click', toggle);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+});
+
+/* ── APPOINTMENT "HOW TO BOOK" EXPAND ───────────────────────────── */
+const apptExtra   = document.getElementById('apptExtra');
+const readMoreBtn = document.getElementById('readMoreBtn');
+const readMoreText = document.getElementById('readMoreText');
+const readMoreIcon = document.getElementById('readMoreIcon');
+
+readMoreBtn.addEventListener('click', () => {
+  const open = apptExtra.classList.toggle('open');
+  readMoreText.textContent = open ? 'Show Less' : 'How to Book';
+  readMoreIcon.className   = open ? 'bi bi-dash-circle' : 'bi bi-plus-circle';
+  readMoreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+/* ── BACK TO TOP ────────────────────────────────────────────────── */
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  btt.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+btt.addEventListener('click', e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>

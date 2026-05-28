@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Programs — St. Martha Hospital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="img/kli.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#0B1E3D;--navy-mid:#132B52;--teal:#13C5DD;--teal-dark:#0EA8BF;
+      --teal-pale:#E4F9FC;--gold:#E8B84B;--white:#FFFFFF;--off-white:#F7F8FA;
+      --text:#2D3A4A;--muted:#6B7A8D;--border:#DCE3EC;--danger:#DC3545;
+      --shadow:0 8px 40px rgba(11,30,61,0.10);
+      --shadow-hover:0 20px 60px rgba(11,30,61,0.18);
+      --radius:14px;--radius-lg:22px;
+      --font-display:'Playfair Display',Georgia,serif;
+      --font-body:'DM Sans',sans-serif;
+      --font-mono:'DM Mono',monospace;
+      --transition:all 0.36s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);color:var(--text);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    /* TOPBAR */
+    .topbar{background:var(--navy);padding:10px 0;font-size:13px}
+    .topbar a{color:rgba(255,255,255,.7);text-decoration:none;transition:var(--transition);display:inline-flex;align-items:center;gap:6px}
+    .topbar a:hover{color:var(--teal)}
+    .topbar .sep{color:rgba(255,255,255,.2);margin:0 14px}
+    .topbar .socials{display:flex;gap:10px;justify-content:flex-end}
+    .topbar .socials a{width:28px;height:28px;border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
+    .topbar .socials a:hover{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+
+    /* NAVBAR */
+    .main-navbar{position:sticky;top:0;z-index:1000;background:var(--white);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(11,30,61,.06);transition:var(--transition)}
+    .main-navbar.scrolled{box-shadow:0 4px 30px rgba(11,30,61,.13)}
+    .navbar-brand-text h1{font-family:var(--font-display);font-size:22px;color:var(--teal);line-height:1;margin:0}
+    .navbar-brand-text p{font-family:var(--font-mono);font-size:11px;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin:2px 0 0}
+    .nav-link-custom{font-weight:500;font-size:14px;color:var(--navy)!important;padding:8px 16px!important;border-radius:8px;transition:var(--transition);position:relative}
+    .nav-link-custom::after{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:2px;background:var(--teal);border-radius:2px;transform:scaleX(0);transition:var(--transition)}
+    .nav-link-custom:hover::after,.nav-link-custom.active::after{transform:scaleX(1)}
+    .nav-link-custom:hover{color:var(--teal)!important}
+    .nav-cta{background:var(--teal);color:var(--navy)!important;font-weight:600;padding:9px 22px!important;border-radius:50px}
+    .nav-cta:hover{background:var(--teal-dark)!important}
+    .nav-cta::after{display:none}
+    .dropdown-menu{border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px}
+    .dropdown-item{border-radius:8px;font-size:14px;color:var(--text);padding:8px 14px;transition:var(--transition)}
+    .dropdown-item:hover{background:var(--teal-pale);color:var(--teal-dark)}
+
+    /* PAGE HEADER */
+    .page-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 60%,#0E3060 100%);padding:90px 0 70px;position:relative;overflow:hidden}
+    .page-header::before{content:'';position:absolute;top:-120px;right:-120px;width:600px;height:600px;background:radial-gradient(circle,rgba(19,197,221,.12) 0%,transparent 65%)}
+    .page-header::after{content:'';position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,184,75,.07) 0%,transparent 65%)}
+    .page-header .container{position:relative;z-index:2}
+    .page-header-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .page-header-eyebrow::before{content:'';width:30px;height:1px;background:var(--teal)}
+    .page-header h1{font-family:var(--font-display);font-size:clamp(36px,5vw,64px);font-weight:900;color:var(--white);line-height:1.12;letter-spacing:-1px;margin-bottom:20px}
+    .page-header h1 em{font-style:italic;color:var(--teal)}
+    .page-header p{font-size:17px;line-height:1.8;color:rgba(255,255,255,.6);max-width:540px}
+    .breadcrumb-bar{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.45);margin-bottom:24px;font-family:var(--font-mono)}
+    .breadcrumb-bar a{color:var(--teal);text-decoration:none}
+    .breadcrumb-bar span{color:rgba(255,255,255,.25)}
+
+    /* HERO STATS */
+    .hero-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:40px}
+    .hero-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:18px 22px;backdrop-filter:blur(8px);min-width:140px;transition:var(--transition)}
+    .hero-stat:hover{background:rgba(255,255,255,.10);border-color:rgba(19,197,221,.3)}
+    .hero-stat-num{font-family:var(--font-display);font-size:28px;font-weight:900;color:var(--teal);line-height:1;margin-bottom:4px}
+    .hero-stat-label{font-size:12px;color:rgba(255,255,255,.55);font-family:var(--font-mono);letter-spacing:.5px}
+    .hero-img{width:100%;height:380px;object-fit:cover;border-radius:var(--radius-lg);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+
+    /* SECTION UTILS */
+    .section-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--teal-dark);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .section-label::before{content:'';width:30px;height:2px;background:var(--teal);border-radius:2px;flex-shrink:0}
+    .section-title{font-family:var(--font-display);font-size:clamp(22px,2.8vw,36px);font-weight:700;color:var(--navy);line-height:1.25;letter-spacing:-.5px;margin-bottom:0}
+    .section-py{padding:96px 0}
+
+    /* GROUP HEADER */
+    .group-header{display:flex;align-items:center;gap:16px;margin-bottom:40px}
+    .group-icon{width:48px;height:48px;background:var(--teal-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--teal-dark);flex-shrink:0}
+    .group-title{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy);margin:0}
+    .group-line{flex:1;height:1px;background:var(--border)}
+
+    /* PROGRAM CARDS */
+    .prog-card{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;height:100%;transition:var(--transition);position:relative}
+    .prog-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-dark));transform:scaleX(0);transform-origin:left;transition:var(--transition)}
+    .prog-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-hover);border-color:transparent}
+    .prog-card:hover::before{transform:scaleX(1)}
+    .prog-card-img-wrap{overflow:hidden;height:200px}
+    .prog-card-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .prog-card:hover .prog-card-img{transform:scale(1.06)}
+    .prog-card-body{padding:24px;flex:1;display:flex;flex-direction:column}
+    .prog-card-title{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px}
+    .prog-card-text{font-size:13px;color:var(--muted);line-height:1.75;flex:1;margin-bottom:20px}
+    .prog-card-footer{padding:0 24px 24px}
+    .btn-join{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--navy);font-weight:700;font-size:13px;padding:10px 22px;border-radius:50px;border:none;cursor:pointer;transition:var(--transition);font-family:var(--font-body);width:100%;justify-content:center}
+    .btn-join:hover{background:var(--navy);color:white;transform:none}
+    .btn-join i{transition:var(--transition)}
+    .btn-join:hover i{transform:translateX(3px)}
+
+    /* SUSTAINABILITY STRIP */
+    .sustain-section{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);position:relative;overflow:hidden}
+    .sustain-section::before{content:'';position:absolute;right:-80px;top:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(19,197,221,.12) 0%,transparent 65%)}
+    .sustain-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius-lg);padding:36px 28px;text-align:center;transition:var(--transition);backdrop-filter:blur(8px)}
+    .sustain-card:hover{background:rgba(255,255,255,.09);border-color:rgba(19,197,221,.3);transform:translateY(-4px)}
+    .sustain-icon{font-size:36px;color:var(--teal);margin-bottom:16px;display:block}
+    .sustain-card h5{font-family:var(--font-display);font-size:18px;font-weight:700;color:white;margin-bottom:10px}
+    .sustain-card p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;margin:0}
+
+    /* HOW TO JOIN */
+    .how-join-section{background:var(--off-white)}
+    .how-join-card{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow);padding:40px}
+    .step-row{display:flex;align-items:flex-start;gap:18px;margin-bottom:24px}
+    .step-row:last-child{margin-bottom:0}
+    .step-num{width:40px;height:40px;background:var(--teal);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:15px;flex-shrink:0}
+    .step-content strong{display:block;font-size:15px;color:var(--navy);margin-bottom:4px}
+    .step-content span{font-size:13px;color:var(--muted);line-height:1.6}
+    .help-card{background:var(--navy);border-radius:var(--radius-lg);padding:36px 28px;text-align:center;height:100%}
+    .help-card h4{font-family:var(--font-display);font-size:22px;font-weight:700;color:white;margin-bottom:12px}
+    .help-card p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:20px}
+    .btn-call{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--navy);font-weight:700;font-size:14px;padding:12px 24px;border-radius:50px;text-decoration:none;border:none;transition:var(--transition)}
+    .btn-call:hover{background:var(--gold);color:var(--navy)}
+
+    /* MODAL */
+    .modal-content{border:none;border-radius:var(--radius-lg);box-shadow:0 40px 100px rgba(11,30,61,.3)}
+    .modal-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);border-bottom:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:24px 28px}
+    .modal-header h5{font-family:var(--font-display);font-size:20px;font-weight:700;color:white;margin:0}
+    .modal-header .btn-close{filter:invert(1);opacity:.7}
+    .modal-header .btn-close:hover{opacity:1}
+    .modal-program-tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-pale);border:1px solid rgba(19,197,221,.25);color:var(--teal-dark);font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:1px;padding:6px 14px;border-radius:50px;margin-bottom:20px}
+    .modal-body{padding:28px}
+    .modal-input-wrap{display:flex;align-items:center;gap:10px;background:var(--off-white);border:1.5px solid var(--border);border-radius:var(--radius);padding:0 14px;transition:var(--transition);margin-bottom:16px}
+    .modal-input-wrap:focus-within{border-color:var(--teal);background:var(--white);box-shadow:0 0 0 3px rgba(19,197,221,.10)}
+    .modal-input-wrap i{color:var(--muted);font-size:15px;flex-shrink:0}
+    .modal-input-wrap input{border:none;background:transparent;outline:none;width:100%;font-size:14px;color:var(--text);font-family:var(--font-body);padding:13px 0}
+    .modal-footer{border-top:1px solid var(--border);padding:20px 28px;gap:10px}
+    .btn-modal-submit{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--navy);font-weight:700;font-size:14px;padding:12px 28px;border-radius:50px;border:none;cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+    .btn-modal-submit:hover{background:var(--gold)}
+    .btn-modal-cancel{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--muted);font-weight:500;font-size:14px;padding:12px 20px;border-radius:50px;border:1.5px solid var(--border);cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+    .btn-modal-cancel:hover{border-color:var(--navy);color:var(--navy)}
+    .modal-success{display:none;text-align:center;padding:20px 0}
+    .modal-success-icon{width:64px;height:64px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;color:white}
+    .modal-success h5{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);margin-bottom:8px}
+    .modal-success p{font-size:14px;color:var(--muted);line-height:1.7}
+
+    /* FOOTER */
+    .footer{background:var(--navy);color:rgba(255,255,255,.65)}
+    .footer-main{padding:80px 0 48px}
+    .footer-heading{font-family:var(--font-display);font-size:16px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:1px;padding-bottom:12px;border-bottom:2px solid var(--teal);margin-bottom:24px;display:inline-block}
+    .footer-contact p{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:14px;line-height:1.5}
+    .footer-contact i{color:var(--teal);margin-top:2px;flex-shrink:0}
+    .footer-links{list-style:none;padding:0}
+    .footer-links li{margin-bottom:10px}
+    .footer-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:14px;display:flex;align-items:center;gap:8px;transition:var(--transition)}
+    .footer-links a i{color:var(--teal);font-size:12px}
+    .footer-links a:hover{color:var(--teal);padding-left:4px}
+    .newsletter-input{display:flex;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+    .newsletter-input input{flex:1;background:rgba(255,255,255,.06);border:none;padding:12px 16px;color:white;font-size:14px;outline:none}
+    .newsletter-input input::placeholder{color:rgba(255,255,255,.3)}
+    .newsletter-input button{background:var(--teal);border:none;color:var(--navy);font-weight:700;padding:12px 20px;cursor:pointer;font-size:14px;transition:var(--transition)}
+    .newsletter-input button:hover{background:var(--gold)}
+    .footer-social{display:flex;gap:10px;margin-top:20px}
+    .footer-social a{width:38px;height:38px;border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:14px;text-decoration:none;transition:var(--transition)}
+    .footer-social a:hover{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:20px 0;font-size:13px}
+    .footer-bottom a{color:var(--teal);text-decoration:none}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.revealed{opacity:1;transform:translateY(0)}
+    .reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}
+    .reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+    .reveal-delay-5{transition-delay:.5s}.reveal-delay-6{transition-delay:.6s}
+
+    /* BACK TO TOP */
+    .back-to-top{position:fixed;bottom:28px;right:28px;width:46px;height:46px;background:var(--teal);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;box-shadow:0 6px 20px rgba(19,197,221,.4);opacity:0;transform:translateY(20px);transition:var(--transition);z-index:999}
+    .back-to-top.show{opacity:1;transform:translateY(0)}
+    .back-to-top:hover{background:var(--navy);color:var(--teal)}
+
+    @media(max-width:991px){.hero-img{height:280px;margin-top:36px}}
+    @media(max-width:575px){.hero-stats{flex-direction:column}.hero-stat{min-width:unset}}
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar d-none d-lg-block">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center gap-1">
+          <a href="tel:+254731948998"><i class="bi bi-telephone"></i> +254 731 948 998</a>
+          <span class="sep">|</span>
+          <a href="mailto:stmarthasmedicare@gmail.com"><i class="bi bi-envelope"></i> stmarthasmedicare@gmail.com</a>
+        </div>
+      </div>
+      <div class="col-md-6"><div class="socials">
+        <a href="https://www.facebook.com/stmarthaknt/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://youtube.com/@stmarthaknt?si=yd3JQ_eJIdtj_wxj" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="main-navbar" id="mainNavbar">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg py-2">
+      <a href="index.html" class="navbar-brand d-flex align-items-center" style="gap:14px;text-decoration:none">
+        <img src="img/logo4.png" alt="St. Martha" style="height:90px">
+        <div class="navbar-brand-text"><h1>St. Martha</h1><p>Kinga na Tiba</p></div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0 align-items-lg-center gap-1">
+          <a href="index.html" class="nav-link nav-link-custom">Home</a>
+          <a href="about.html" class="nav-link nav-link-custom">About</a>
+          <a href="service.html" class="nav-link nav-link-custom">Service</a>
+          <a href="programs.html" class="nav-link nav-link-custom">Programs</a>
+            </div>
+          </div>
+          <a href="contact.html" class="nav-link nav-link-custom">Contact</a>
+          <a href="appointment.html" class="nav-link nav-link-custom nav-cta ms-2">
+            <i class="bi bi-calendar2-check me-1"></i> Book Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- PAGE HEADER / HERO -->
+<section class="page-header">
+  <div class="container">
+    <div class="breadcrumb-bar">
+      <a href="index.html">Home</a><span>/</span>
+      <span style="color:rgba(255,255,255,.6)">Programs</span>
+    </div>
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="page-header-eyebrow">Community Health</div>
+        <h1>Our Community<br><em>Health Programs.</em></h1>
+        <p>A range of community-centered health initiatives designed to promote wellness, prevention, and better care — for all ages, across all walks of life.</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">18+</div>
+            <div class="hero-stat-label">Active Programs</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">2,500+</div>
+            <div class="hero-stat-label">Annual Participants</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">12+</div>
+            <div class="hero-stat-label">Community Partners</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <img src="img/Community Hero.jpeg" alt="Community Programs" class="hero-img"
+          onerror="this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80';this.onerror=null">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMMUNITY PROGRAMS ── -->
+<section class="section-py" style="background:var(--off-white)">
+  <div class="container">
+    <div class="group-header reveal">
+      <div class="group-icon"><i class="bi bi-people-fill"></i></div>
+      <h2 class="group-title">Community Programs</h2>
+      <div class="group-line"></div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-1">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/Hospital Volunteer.jpg" alt="Volunteer Work"
+              onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Volunteer Work</div>
+            <div class="prog-card-text">Engage directly with our patients and community initiatives to make a meaningful difference in the lives of those around you.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Volunteer Work')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-2">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/blood donation.jpg" alt="Blood Donation Camps"
+              onerror="this.src='https://images.unsplash.com/photo-1615461065929-4f8ffb1a3f9a?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Blood Donation Camps</div>
+            <div class="prog-card-text">Organized drives to support hospitals and local blood banks — donate and save lives in our community and beyond.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Blood Donation Camps')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-3">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/communityhealthw.jpg" alt="Community Health Education"
+              onerror="this.src='https://images.unsplash.com/photo-1603354350317-6f7aaa5911c5?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Community Health Education</div>
+            <div class="prog-card-text">Talks, seminars and workshops to educate the public on prevention, hygiene and healthy living habits for the whole family.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Community Health Education')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SUSTAINABILITY STRIP ── -->
+<section class="sustain-section section-py">
+  <div class="container" style="position:relative;z-index:2">
+    <div class="text-center reveal" style="margin-bottom:52px">
+      <div class="section-label" style="justify-content:center;color:rgba(19,197,221,.8)">Our Commitment</div>
+      <h2 class="section-title" style="color:white;margin-bottom:14px">Sustainability &amp; Social Responsibility</h2>
+      <p style="color:rgba(255,255,255,.55);font-size:16px;max-width:700px;margin:0 auto;line-height:1.8">At St. Martha, we believe caring for our patients extends beyond hospital walls. Our initiatives focus on environmental stewardship, community outreach, and promoting holistic well-being for everyone.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal reveal-delay-1">
+        <div class="sustain-card">
+          <i class="bi bi-droplet-fill sustain-icon"></i>
+          <h5>Clean Water Initiatives</h5>
+          <p>Ensuring access to safe drinking water in our community and promoting hygiene awareness for families and vulnerable groups.</p>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-2">
+        <div class="sustain-card">
+          <i class="bi bi-tree-fill sustain-icon"></i>
+          <h5>Eco-Friendly Practices</h5>
+          <p>Implementing sustainable waste management, energy efficiency, and green practices throughout our facilities and operations.</p>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-3">
+        <div class="sustain-card">
+          <i class="bi bi-people-fill sustain-icon"></i>
+          <h5>Community Outreach</h5>
+          <p>Hosting health education campaigns, vaccination drives, and outreach programs to support vulnerable and underserved populations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WELLNESS PROGRAMS ── -->
+<section class="section-py" style="background:var(--white)">
+  <div class="container">
+    <div class="group-header reveal">
+      <div class="group-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+      <h2 class="group-title">Wellness Programs</h2>
+      <div class="group-line"></div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-1">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/Healthworkshops.jpg" alt="Health Workshops"
+              onerror="this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Health Workshops</div>
+            <div class="prog-card-text">Interactive sessions on nutrition, mental wellness, and preventive care led by qualified specialists and experienced practitioners.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Health Workshops')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-2">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/Vaccination.jpg" alt="Vaccination Drives"
+              onerror="this.src='https://images.unsplash.com/photo-1584515933487-779824d29309?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Vaccination Drives</div>
+            <div class="prog-card-text">Community immunization campaigns for children, adults, and seniors to keep families protected against preventable diseases.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Vaccination Drives')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-3">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/wellness campaign.jpg" alt="Wellness Campaigns"
+              onerror="this.src='https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Wellness Campaigns</div>
+            <div class="prog-card-text">Health screenings, lifestyle awareness events and preventive initiatives that keep communities informed, healthy, and empowered.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Wellness Campaigns')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CARE & RECOVERY ── -->
+<section class="section-py" style="background:var(--off-white)">
+  <div class="container">
+    <div class="group-header reveal">
+      <div class="group-icon"><i class="bi bi-bandaid-fill"></i></div>
+      <h2 class="group-title">Care &amp; Recovery</h2>
+      <div class="group-line"></div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-1">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/nutrition p.jpg" alt="Nutrition Program"
+              onerror="this.src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Nutrition Program</div>
+            <div class="prog-card-text">Dietitian-led sessions on meal planning, healthy eating, and weight management tailored for all ages and health conditions.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Nutrition Program')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-2">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/mentalthealth.jpg" alt="Mental Health Support"
+              onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Mental Health Support</div>
+            <div class="prog-card-text">Counseling, support groups, and stress management workshops to promote mental wellness in a safe, confidential environment.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Mental Health Support')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-3">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/Fitness c.jpg" alt="Fitness Challenges"
+              onerror="this.src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Fitness Challenges</div>
+            <div class="prog-card-text">Community runs, exercise classes and seasonal fitness challenges that keep you active, motivated, and connected with others.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Fitness Challenges')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-1">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/Maternal CHP.jpg" alt="Maternal & Child Care"
+              onerror="this.src='https://images.unsplash.com/photo-1584515933487-779824d29309?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Maternal &amp; Child Care</div>
+            <div class="prog-card-text">Prenatal classes, lactation support and child health initiatives designed to nurture and empower growing families at every stage.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Maternal & Child Care')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-2">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/Senior HS.jpg" alt="Senior Health & Wellness"
+              onerror="this.src='https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Senior Health &amp; Wellness</div>
+            <div class="prog-card-text">Programs focused on mobility, chronic illness support and social activities that improve quality of life for older adults.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Senior Health & Wellness')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-3">
+        <div class="prog-card">
+          <div class="prog-card-img-wrap">
+            <img class="prog-card-img" src="img/diseasescreening.jpg" alt="Disease Screening & Rehabilitation"
+              onerror="this.src='https://images.unsplash.com/photo-1551076805-e1869033e561?w=600&q=80';this.onerror=null">
+          </div>
+          <div class="prog-card-body">
+            <div class="prog-card-title">Disease Screening &amp; Rehabilitation</div>
+            <div class="prog-card-text">Early detection campaigns and rehabilitation services (physiotherapy, occupational therapy) to support complete recovery.</div>
+          </div>
+          <div class="prog-card-footer">
+            <button class="btn-join" onclick="openModal('Disease Screening & Rehabilitation')"><i class="bi bi-person-plus"></i> Join Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW TO JOIN ── -->
+<section class="how-join-section section-py">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:52px">
+      <div class="section-label" style="justify-content:center">Getting Started</div>
+      <h2 class="section-title">How to Join a Program</h2>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-8 reveal reveal-delay-1">
+        <div class="how-join-card">
+          <div class="step-row">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Click "Join Now" on any program card</strong>
+              <span>Find the program that suits your needs and click the Join Now button to open the registration form.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>Fill in the short registration form</strong>
+              <span>Enter your name and contact details (phone or email). It takes less than a minute to complete.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>We'll confirm and send you instructions</strong>
+              <span>Our team will contact you via SMS or email with your confirmation, schedule, and any preparation guidelines.</span>
+            </div>
+          </div>
+          <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);font-size:14px;color:var(--muted)">
+            Questions? Call <strong style="color:var(--navy)">+254 731 948 998</strong> or email <strong style="color:var(--navy)">stmarthasmedicare@gmail.com</strong>.
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal reveal-delay-2">
+        <div class="help-card">
+          <div style="width:52px;height:52px;background:rgba(19,197,221,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px;color:var(--teal)"><i class="bi bi-telephone-fill"></i></div>
+          <h4>Need Help?</h4>
+          <p>We can register you over the phone or answer any questions about our programs — just call us directly.</p>
+          <a href="tel:+254731948998" class="btn-call"><i class="bi bi-telephone"></i> Call +254 731 948 998</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN MODAL -->
+<div class="modal fade" id="joinModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Register for Program</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Form -->
+        <div id="joinFormWrap">
+          <div class="modal-program-tag"><i class="bi bi-bookmark-fill"></i> <span id="modalProgramName">Program Name</span></div>
+          <form id="joinForm" novalidate>
+            <input type="hidden" name="program" id="hiddenProgram">
+            <div class="form-field">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--navy);margin-bottom:8px">Your Full Name <span style="color:var(--danger)">*</span></label>
+              <div class="modal-input-wrap">
+                <i class="bi bi-person"></i>
+                <input type="text" name="name" id="modalNameInput" placeholder="Enter your full name" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--navy);margin-bottom:8px">Phone or Email <span style="color:var(--danger)">*</span></label>
+              <div class="modal-input-wrap">
+                <i class="bi bi-phone"></i>
+                <input type="text" name="contact" id="modalContactInput" placeholder="+254 7XX XXX XXX or email@example.com" required>
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:4px">We will contact you to confirm your registration and share next steps.</p>
+          </form>
+        </div>
+        <!-- Success -->
+        <div class="modal-success" id="joinSuccess">
+          <div class="modal-success-icon"><i class="bi bi-check-lg"></i></div>
+          <h5>Registration Received!</h5>
+          <p>Thank you for joining. Our team will contact you shortly via phone or email to confirm your spot and provide instructions.</p>
+        </div>
+      </div>
+      <div class="modal-footer" id="joinModalFooter">
+        <button type="button" class="btn-modal-submit" id="submitJoinBtn"><i class="bi bi-send"></i> Submit Registration</button>
+        <button type="button" class="btn-modal-cancel" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Get In Touch</div>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-pin"></i> P.O. BOX 965 Kitale</p>
+            <p><i class="fas fa-map-marker-alt"></i> Kiminini, Trans Nzoia</p>
+            <p><i class="fas fa-envelope"></i> stmarthasmedicare@gmail.com</p>
+            <p><i class="fas fa-phone-alt"></i> +254 731 948 998</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Our Services</a></li>
+            <li><a href="blog.html"><i class="fas fa-angle-right"></i> Latest Blog</a></li>
+            <li><a href="contact.html"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Programs</div>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-angle-right"></i> Volunteer Work</a></li>
+            <li><a href="#"><i class="fas fa-angle-right"></i> Blood Donation</a></li>
+            <li><a href="#"><i class="fas fa-angle-right"></i> Vaccination Drives</a></li>
+            <li><a href="#"><i class="fas fa-angle-right"></i> Mental Health Support</a></li>
+            <li><a href="#"><i class="fas fa-angle-right"></i> Maternal &amp; Child Care</a></li>
+            <li><a href="#"><i class="fas fa-angle-right"></i> Senior Wellness</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Newsletter</div>
+          <div class="newsletter-input">
+            <input type="email" placeholder="Your email address">
+            <button>Sign Up</button>
+          </div>
+          <div style="margin-top:20px;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:var(--font-mono);margin-bottom:10px">Follow Us</div>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/stmarthaknt/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://youtube.com/@stmarthaknt?si=e5D3UewJMH1UUvSJ" target="_blank"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start"><p class="mb-0">&copy; 2025 <a href="#">St. Martha Hospital</a>. All Rights Reserved.</p></div>
+        <div class="col-md-6 text-center text-md-end"><p class="mb-0" style="color:rgba(255,255,255,.3)">Kinga na Tiba — Kiminini, Trans Nzoia</p></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* NAVBAR */
+const navbar = document.getElementById('mainNavbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 30));
+
+/* REVEAL */
+const ro = new IntersectionObserver(e => e.forEach(en => { if(en.isIntersecting) en.target.classList.add('revealed'); }), { threshold: 0.10 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* BACK TO TOP */
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 400));
+btt.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top:0, behavior:'smooth' }); });
+
+/* MODAL */
+const joinModalEl = document.getElementById('joinModal');
+const bsModal = new bootstrap.Modal(joinModalEl);
+
+window.openModal = function(programName) {
+  document.getElementById('modalProgramName').textContent = programName;
+  document.getElementById('hiddenProgram').value = programName;
+  document.getElementById('joinFormWrap').style.display = 'block';
+  document.getElementById('joinSuccess').style.display = 'none';
+  document.getElementById('joinModalFooter').style.display = 'flex';
+  document.getElementById('joinForm').reset();
+  bsModal.show();
+};
+
+document.getElementById('submitJoinBtn').addEventListener('click', () => {
+  const name    = document.getElementById('modalNameInput').value.trim();
+  const contact = document.getElementById('modalContactInput').value.trim();
+  if (!name || !contact) {
+    if (!name)    document.getElementById('modalNameInput').style.borderBottom = '2px solid var(--danger)';
+    if (!contact) document.getElementById('modalContactInput').style.borderBottom = '2px solid var(--danger)';
+    return;
+  }
+  // Show success
+  document.getElementById('joinFormWrap').style.display = 'none';
+  document.getElementById('joinSuccess').style.display = 'block';
+  document.getElementById('joinModalFooter').style.display = 'none';
+  // Auto-close after 2.5s
+  setTimeout(() => { bsModal.hide(); }, 2500);
+});
+
+// Clear error styles on input
+['modalNameInput','modalContactInput'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function(){ this.style.borderBottom = ''; });
+});
+</script>
+
+</body>
+</html>

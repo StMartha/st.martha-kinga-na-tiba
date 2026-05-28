@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>About Us — St. Martha Hospital</title>
+  <meta name="description" content="Learn about St. Martha Kinga Na Tiba — a community-focused hospital in Kiminini, Trans Nzoia, dedicated to compassionate, high-quality medical care since 2023.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="img/kli.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — identical to main site theme
+    ============================================================ */
+    :root {
+      --navy:       #0B1E3D;
+      --navy-mid:   #132B52;
+      --navy-light: #1A3A6B;
+      --teal:       #13C5DD;
+      --teal-dark:  #0EA8BF;
+      --teal-pale:  #E4F9FC;
+      --gold:       #E8B84B;
+      --white:      #FFFFFF;
+      --off-white:  #F7F8FA;
+      --text:       #2D3A4A;
+      --muted:      #6B7A8D;
+      --border:     #DCE3EC;
+      --shadow:     0 8px 40px rgba(11,30,61,0.10);
+      --shadow-md:  0 12px 50px rgba(11,30,61,0.14);
+      --shadow-lg:  0 20px 60px rgba(11,30,61,0.18);
+      --radius:     14px;
+      --radius-lg:  22px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+      --dur:        0.36s;
+      --transition: all var(--dur) var(--ease);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       TOPBAR
+    ============================================================ */
+    .topbar { background: var(--navy); padding: 10px 0; font-size: 13px; }
+    .topbar a {
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topbar a:hover { color: var(--teal); }
+    .topbar .sep { color: rgba(255,255,255,.2); margin: 0 14px; }
+    .topbar .socials { display: flex; gap: 10px; justify-content: flex-end; }
+    .topbar .socials a {
+      width: 28px; height: 28px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+    }
+    .topbar .socials a:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--navy);
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .main-navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 20px rgba(11,30,61,.06);
+      transition: var(--transition);
+    }
+    .main-navbar.scrolled { box-shadow: 0 4px 30px rgba(11,30,61,.13); }
+    .navbar-brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 22px; color: var(--teal); line-height: 1; margin: 0;
+    }
+    .navbar-brand-text p {
+      font-family: var(--font-mono);
+      font-size: 11px; color: var(--navy);
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin: 2px 0 0;
+    }
+    .nav-link-custom {
+      font-weight: 500; font-size: 14px;
+      color: var(--navy) !important;
+      padding: 8px 16px !important;
+      border-radius: 8px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-link-custom::after {
+      content: ''; position: absolute;
+      bottom: 2px; left: 16px; right: 16px;
+      height: 2px; background: var(--teal);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+    .nav-link-custom:hover::after,
+    .nav-link-custom.active::after { transform: scaleX(1); }
+    .nav-link-custom:hover { color: var(--teal) !important; }
+    .nav-cta {
+      background: var(--teal); color: var(--navy) !important;
+      font-weight: 600; padding: 9px 22px !important;
+      border-radius: 50px;
+    }
+    .nav-cta:hover { background: var(--teal-dark) !important; }
+    .nav-cta::after { display: none; }
+    .dropdown-menu {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 8px;
+    }
+    .dropdown-item {
+      border-radius: 8px; font-size: 14px; color: var(--text);
+      padding: 8px 14px; transition: var(--transition);
+    }
+    .dropdown-item:hover { background: var(--teal-pale); color: var(--teal-dark); }
+
+    /* ============================================================
+       HERO — redesigned with layered depth & animated mesh
+    ============================================================ */
+    .page-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0E3060 100%);
+      padding: 110px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Animated radial mesh orbs */
+    .page-header .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .page-header .orb-1 {
+      top: -140px; right: -140px;
+      width: 620px; height: 620px;
+      background: radial-gradient(circle, rgba(19,197,221,.14) 0%, transparent 65%);
+      animation-delay: 0s;
+    }
+    .page-header .orb-2 {
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(232,184,75,.08) 0%, transparent 65%);
+      animation-delay: -4s;
+    }
+    .page-header .orb-3 {
+      top: 50%; left: 42%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(19,197,221,.06) 0%, transparent 70%);
+      transform: translateY(-50%);
+      animation-delay: -2s;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-22px) scale(1.04); }
+    }
+    .page-header .orb-3 { animation-name: orbFloat3; }
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(calc(-50% - 18px)) scale(1.05); }
+    }
+
+    /* Subtle dot-grid texture */
+    .page-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+
+    .page-header .container { position: relative; z-index: 2; }
+
+    .page-header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--teal);
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp .7s var(--ease) .2s forwards;
+    }
+    .page-header-eyebrow::before {
+      content: ''; width: 34px; height: 1px; background: var(--teal);
+    }
+    .breadcrumb-bar {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,.45);
+      margin-bottom: 28px;
+      font-family: var(--font-mono);
+      opacity: 0;
+      animation: fadeUp .7s var(--ease) 0s forwards;
+    }
+    .breadcrumb-bar a { color: var(--teal); text-decoration: none; }
+    .breadcrumb-bar span { color: rgba(255,255,255,.25); }
+
+    .page-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.5vw, 72px);
+      font-weight: 900; color: var(--white);
+      line-height: 1.10; letter-spacing: -1.5px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp .8s var(--ease) .35s forwards;
+    }
+    .page-header h1 em { font-style: italic; color: var(--teal); }
+    .page-header p {
+      font-size: 17px; line-height: 1.85;
+      color: rgba(255,255,255,.62); max-width: 560px;
+      opacity: 0;
+      animation: fadeUp .8s var(--ease) .5s forwards;
+    }
+
+    /* Hero CTA chips */
+    .hero-chips {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 36px;
+      opacity: 0;
+      animation: fadeUp .8s var(--ease) .65s forwards;
+    }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      border-radius: 50px;
+      padding: 9px 18px;
+      font-size: 13px; font-weight: 500;
+      color: rgba(255,255,255,.8);
+      transition: var(--transition);
+    }
+    .hero-chip i { color: var(--teal); font-size: 14px; }
+    .hero-chip:hover {
+      background: rgba(19,197,221,.12);
+      border-color: rgba(19,197,221,.4);
+      color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    /* Hero scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+      animation: fadeIn 1s var(--ease) 1.2s both;
+    }
+    .scroll-hint .line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(19,197,221,.6), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ============================================================
+       STATS BAR — animated counters
+    ============================================================ */
+    .stats-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+      box-shadow: 0 4px 30px rgba(11,30,61,.06);
+      position: relative;
+      z-index: 10;
+    }
+    .stats-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      flex: 1;
+      min-width: 160px;
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 48px; height: 3px;
+      background: var(--teal);
+      border-radius: 3px 3px 0 0;
+      transition: transform .4s var(--ease);
+    }
+    .stat-item:hover::after { transform: translateX(-50%) scaleX(1); }
+    .stat-item:hover { background: var(--teal-pale); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-num .accent { color: var(--teal); }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    @media (max-width: 767px) {
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+
+    /* ============================================================
+       SHARED UTILITIES
+    ============================================================ */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--teal-dark);
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: ''; width: 30px; height: 2px;
+      background: var(--teal); border-radius: 2px; flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 44px);
+      font-weight: 700; color: var(--navy);
+      line-height: 1.18; letter-spacing: -.5px;
+      margin-bottom: 16px;
+    }
+    .section-body {
+      font-size: 16px; line-height: 1.9;
+      color: var(--muted);
+    }
+    .section-py { padding: 100px 0; }
+
+    /* ============================================================
+       INTRO
+    ============================================================ */
+    .intro-section { background: var(--off-white); }
+    .intro-img {
+      width: 100%; height: 540px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: block;
+      transition: transform .6s var(--ease);
+    }
+    .intro-img:hover { transform: scale(1.015); }
+    .intro-image-wrap {
+      position: relative;
+      padding: 0 24px 24px 0;
+    }
+    /* Decorative frame accent */
+    .intro-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: 20px; right: 4px;
+      bottom: -4px; left: -20px;
+      border: 2px solid rgba(19,197,221,.25);
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .intro-img { position: relative; z-index: 1; }
+    .intro-badge {
+      position: absolute; bottom: 0; right: 0;
+      background: var(--navy);
+      color: white;
+      padding: 22px 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 16px 50px rgba(11,30,61,.35);
+      z-index: 5;
+    }
+    .intro-badge .big {
+      font-family: var(--font-display);
+      font-size: 40px; font-weight: 900;
+      color: var(--teal); line-height: 1;
+    }
+    .intro-badge .sm {
+      font-size: 12px; color: rgba(255,255,255,.55);
+      margin-top: 4px;
+    }
+    .feature-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 50px; padding: 11px 20px;
+      font-size: 14px; font-weight: 500;
+      color: var(--navy);
+      transition: var(--transition);
+      cursor: default;
+    }
+    .feature-pill:hover {
+      border-color: var(--teal);
+      background: var(--teal-pale);
+      color: var(--teal-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(19,197,221,.15);
+    }
+    .feature-pill i { color: var(--teal); font-size: 16px; }
+
+    /* ============================================================
+       WHO WE ARE / ALTERNATE SECTIONS
+    ============================================================ */
+    .alternate-section { background: var(--white); }
+    .alternate-section.shaded { background: var(--off-white); }
+    .alt-img {
+      width: 100%; height: 460px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: block;
+      transition: transform .6s var(--ease);
+    }
+    .alt-img:hover { transform: scale(1.012); }
+
+    /* Highlighted callout inside text */
+    .highlight-callout {
+      border-left: 3px solid var(--teal);
+      background: var(--teal-pale);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 18px 22px;
+      margin-top: 24px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--navy);
+    }
+    .highlight-callout strong { color: var(--teal-dark); }
+
+    /* ============================================================
+       MISSION / VISION — premium glass cards
+    ============================================================ */
+    .mv-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      position: relative; overflow: hidden;
+    }
+    .mv-section::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 700px; height: 100%;
+      background: radial-gradient(ellipse at right center, rgba(19,197,221,.10) 0%, transparent 60%);
+    }
+    .mv-section::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(232,184,75,.06) 0%, transparent 70%);
+    }
+    .mv-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: var(--radius-lg);
+      padding: 52px 44px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: var(--transition);
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Shimmer effect on card */
+    .mv-card::before {
+      content: '';
+      position: absolute;
+      top: -100%; left: -60%;
+      width: 200%; height: 50%;
+      background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.04) 50%, transparent 70%);
+      transition: top .7s var(--ease);
+      pointer-events: none;
+    }
+    .mv-card:hover::before { top: 150%; }
+    .mv-card:hover {
+      background: rgba(255,255,255,.10);
+      border-color: rgba(19,197,221,.35);
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(0,0,0,.25);
+    }
+    .mv-icon {
+      width: 66px; height: 66px;
+      background: rgba(19,197,221,.14);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: var(--teal);
+      margin-bottom: 28px;
+      transition: var(--transition);
+    }
+    .mv-card:hover .mv-icon {
+      background: rgba(19,197,221,.22);
+      transform: scale(1.1) rotate(-4deg);
+    }
+    .mv-card h3 {
+      font-family: var(--font-display);
+      font-size: 30px; font-weight: 700;
+      color: var(--white); margin-bottom: 16px;
+    }
+    .mv-card p {
+      font-size: 15px; line-height: 1.85;
+      color: rgba(255,255,255,.65);
+      margin-bottom: 20px;
+    }
+    .mv-card .tagline {
+      font-family: var(--font-mono);
+      font-size: 12px; letter-spacing: 1px;
+      color: var(--teal);
+    }
+
+    /* ============================================================
+       VALUES — flip cards
+    ============================================================ */
+    .values-section { background: var(--teal-pale); }
+    .value-card-wrap { perspective: 1200px; }
+    .value-card-inner {
+      position: relative; width: 100%; height: 230px;
+      transition: transform .72s cubic-bezier(.4,0,.2,1);
+      transform-style: preserve-3d;
+    }
+    .value-card-wrap:hover .value-card-inner { transform: rotateY(180deg); }
+    /* Keyboard-accessible focus flip */
+    .value-card-wrap:focus-within .value-card-inner { transform: rotateY(180deg); }
+    .value-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: absolute; width: 100%; height: 100%;
+    }
+    .value-front {
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .value-back { background: var(--navy); transform: rotateY(180deg); }
+    .value-front i {
+      font-size: 2.5rem; color: var(--teal);
+      margin-bottom: 14px;
+      transition: transform .4s var(--ease);
+    }
+    .value-card-wrap:hover .value-front i { transform: scale(1.18); }
+    .value-front h4 {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 700;
+      color: var(--navy); margin: 0;
+    }
+    .value-back p {
+      font-size: 14px; line-height: 1.75;
+      color: rgba(255,255,255,.85); margin: 0;
+    }
+    .back-label {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 14px;
+    }
+
+    /* ============================================================
+       STORY
+    ============================================================ */
+    .story-section { overflow: hidden; }
+    .story-block { padding: 88px 0; }
+    .story-block:nth-child(even) { background: var(--off-white); }
+    .story-block:nth-child(odd) { background: var(--white); }
+    .story-tag {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--teal-dark);
+      background: var(--teal-pale);
+      border: 1px solid rgba(19,197,221,.25);
+      padding: 5px 14px; border-radius: 50px;
+      display: inline-block; margin-bottom: 20px;
+    }
+    .story-block h3 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 700; color: var(--navy);
+      margin-bottom: 20px; line-height: 1.25;
+    }
+    .story-block p { font-size: 16px; line-height: 1.9; color: var(--muted); }
+    .story-img {
+      width: 100%; height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: block;
+      transition: transform .6s var(--ease);
+    }
+    .story-img:hover { transform: scale(1.015); }
+    .story-num {
+      font-family: var(--font-display);
+      font-size: 100px; font-weight: 900;
+      color: rgba(19,197,221,.07);
+      line-height: 1;
+      position: absolute; top: -24px; left: -12px;
+      pointer-events: none; z-index: 0;
+      user-select: none;
+    }
+    .story-text-wrap { position: relative; z-index: 1; }
+
+    /* ============================================================
+       MILESTONE TIMELINE
+    ============================================================ */
+    .timeline-section {
+      background: var(--navy);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .timeline-section::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 500px; height: 100%;
+      background: radial-gradient(ellipse at right top, rgba(19,197,221,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .timeline-label {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(19,197,221,.75);
+      display: flex; align-items: center; gap: 12px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .timeline-label::before {
+      content: ''; width: 28px; height: 1px; background: var(--teal);
+    }
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 44px);
+      font-weight: 700; color: var(--white);
+      text-align: center; margin-bottom: 60px;
+    }
+    /* Vertical line */
+    .timeline-track {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      background: linear-gradient(to bottom,
+        transparent,
+        rgba(19,197,221,.4) 10%,
+        rgba(19,197,221,.4) 90%,
+        transparent
+      );
+    }
+    .tl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 36px;
+      margin-bottom: 52px;
+      position: relative;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    /* Alternate left/right */
+    .tl-item:nth-child(odd) { flex-direction: row; }
+    .tl-item:nth-child(even) { flex-direction: row-reverse; }
+    .tl-content {
+      flex: 1;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+    .tl-content:hover {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(19,197,221,.3);
+      transform: translateY(-4px);
+    }
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 2px;
+      color: var(--teal); text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .tl-content h4 {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 700;
+      color: var(--white); margin-bottom: 10px;
+    }
+    .tl-content p {
+      font-size: 14px; line-height: 1.75;
+      color: rgba(255,255,255,.58);
+      margin: 0;
+    }
+    /* Center dot */
+    .tl-dot {
+      flex-shrink: 0;
+      width: 16px; height: 16px;
+      background: var(--teal);
+      border-radius: 50%;
+      border: 3px solid var(--navy-mid);
+      box-shadow: 0 0 0 4px rgba(19,197,221,.2);
+      margin-top: 28px;
+      position: relative;
+      z-index: 2;
+      transition: var(--transition);
+    }
+    .tl-item:hover .tl-dot {
+      box-shadow: 0 0 0 8px rgba(19,197,221,.2);
+      transform: scale(1.2);
+    }
+    .tl-spacer { flex: 1; } /* empty side for alternating layout */
+    @media (max-width: 767px) {
+      .timeline-track::before { left: 8px; }
+      .tl-item,
+      .tl-item:nth-child(even) {
+        flex-direction: row !important;
+        gap: 20px;
+      }
+      .tl-dot { margin-top: 24px; }
+      .tl-spacer { display: none; }
+    }
+
+    /* ============================================================
+       GALLERY SECTION
+       Replace placeholder images with real hospital photos.
+       Image slots are clearly labelled with comments.
+    ============================================================ */
+    .gallery-section {
+      background: var(--off-white);
+      padding: 100px 0;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+    /* Masonry-like spanning */
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    @media (max-width: 991px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .gallery-item:nth-child(5) { grid-column: span 2; }
+    }
+    @media (max-width: 575px) {
+      .gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(5) { grid-column: span 1; }
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--navy-mid);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform .55s var(--ease);
+      /* lazy-load attribute set in HTML */
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+    /* Overlay */
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,30,61,.72) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity .4s var(--ease);
+      display: flex; align-items: flex-end;
+      padding: 20px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-caption {
+      font-family: var(--font-mono);
+      font-size: 12px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.85);
+    }
+    /* Zoom icon */
+    .gallery-zoom {
+      position: absolute; top: 14px; right: 14px;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 14px;
+      opacity: 0; transform: scale(.7);
+      transition: opacity .35s var(--ease), transform .35s var(--ease);
+    }
+    .gallery-item:hover .gallery-zoom {
+      opacity: 1; transform: scale(1);
+    }
+
+    /* ============================================================
+       LIGHTBOX MODAL
+    ============================================================ */
+    .lightbox-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(5, 14, 28, 0.92);
+      backdrop-filter: blur(14px);
+      z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .35s var(--ease);
+    }
+    .lightbox-backdrop.open {
+      opacity: 1; pointer-events: all;
+    }
+    .lightbox-img-wrap {
+      position: relative;
+      max-width: 90vw; max-height: 88vh;
+      transform: scale(.92);
+      transition: transform .4s var(--ease);
+    }
+    .lightbox-backdrop.open .lightbox-img-wrap {
+      transform: scale(1);
+    }
+    .lightbox-img-wrap img {
+      display: block;
+      max-width: 90vw; max-height: 84vh;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 40px 100px rgba(0,0,0,.6);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute; top: -16px; right: -16px;
+      width: 42px; height: 42px;
+      background: var(--teal); color: var(--navy);
+      border-radius: 50%; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700;
+      transition: var(--transition);
+      z-index: 2;
+    }
+    .lightbox-close:hover { background: var(--gold); transform: rotate(90deg); }
+    .lightbox-caption {
+      text-align: center;
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px; letter-spacing: 1.5px;
+      color: rgba(255,255,255,.5); text-transform: uppercase;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer { background: var(--navy); color: rgba(255,255,255,.65); }
+    .footer-main { padding: 80px 0 48px; }
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 700; color: white;
+      text-transform: uppercase; letter-spacing: 1px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--teal);
+      margin-bottom: 24px; display: inline-block;
+    }
+    .footer-contact p {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 12px; font-size: 14px; line-height: 1.5;
+    }
+    .footer-contact i { color: var(--teal); margin-top: 2px; flex-shrink: 0; }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      color: rgba(255,255,255,.6);
+      text-decoration: none; font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+      transition: var(--transition);
+    }
+    .footer-links a i { color: var(--teal); font-size: 12px; }
+    .footer-links a:hover { color: var(--teal); padding-left: 4px; }
+    .newsletter-input {
+      display: flex; border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .newsletter-input input {
+      flex: 1; background: rgba(255,255,255,.06);
+      border: none; padding: 12px 16px;
+      color: white; font-size: 14px; outline: none;
+    }
+    .newsletter-input input::placeholder { color: rgba(255,255,255,.3); }
+    .newsletter-input button {
+      background: var(--teal); border: none;
+      color: var(--navy); font-weight: 700;
+      padding: 12px 20px; cursor: pointer;
+      font-size: 14px; transition: var(--transition);
+    }
+    .newsletter-input button:hover { background: var(--gold); }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.6); font-size: 14px;
+      text-decoration: none; transition: var(--transition);
+    }
+    .footer-social a:hover {
+      background: var(--teal); border-color: var(--teal); color: var(--navy);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 20px 0; font-size: 13px;
+    }
+    .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+    /* ============================================================
+       SCROLL-REVEAL ANIMATIONS — GPU-optimised (will-change)
+    ============================================================ */
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+      will-change: opacity, transform;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(36px);
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+    }
+    .reveal.revealed,
+    .reveal-left.revealed,
+    .reveal-right.revealed {
+      opacity: 1;
+      transform: none;
+    }
+    /* Stagger helpers */
+    .reveal-delay-1 { transition-delay: .10s; }
+    .reveal-delay-2 { transition-delay: .20s; }
+    .reveal-delay-3 { transition-delay: .30s; }
+    .reveal-delay-4 { transition-delay: .40s; }
+
+    /* ============================================================
+       KEYFRAME UTILITIES
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 46px; height: 46px;
+      background: var(--teal); color: var(--navy);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(19,197,221,.4);
+      opacity: 0; transform: translateY(20px);
+      transition: var(--transition); z-index: 999;
+    }
+    .back-to-top.show { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--navy); color: var(--teal); }
+
+    /* ============================================================
+       RESPONSIVE TWEAKS
+    ============================================================ */
+    @media (max-width: 991px) {
+      .intro-badge { right: 0; bottom: -16px; }
+      .section-py { padding: 68px 0; }
+      .story-img, .alt-img { height: 320px; }
+      .story-num { font-size: 64px; }
+      .intro-image-wrap::before { display: none; }
+      .hero-chips { gap: 8px; }
+    }
+    @media (max-width: 575px) {
+      .page-header { padding: 80px 0 70px; }
+      .scroll-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOPBAR
+============================================================ -->
+<div class="topbar d-none d-lg-block">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center gap-1">
+          <a href="tel:+254731948998"><i class="bi bi-telephone"></i> +254 731 948 998</a>
+          <span class="sep">|</span>
+          <a href="mailto:stmarthasmedicare@gmail.com"><i class="bi bi-envelope"></i> stmarthasmedicare@gmail.com</a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="socials">
+          <a href="https://www.facebook.com/stmarthaknt/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://youtube.com/@stmarthaknt?si=yd3JQ_eJIdtj_wxj" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<div class="main-navbar" id="mainNavbar">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Main navigation">
+      <a href="index.html" class="navbar-brand d-flex align-items-center" style="gap:14px;text-decoration:none">
+        <img src="img/logo4.png" alt="St. Martha Hospital logo" style="height:90px">
+        <div class="navbar-brand-text">
+          <h1>St. Martha</h1>
+          <p>Kinga na Tiba</p>
+        </div>
+      </a>
+      <button class="navbar-toggler border-0" type="button"
+        data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0 align-items-lg-center gap-1">
+          <a href="index.html"       class="nav-link nav-link-custom">Home</a>
+          <a href="about.html"       class="nav-link nav-link-custom active" aria-current="page">About</a>
+          <a href="service.html"     class="nav-link nav-link-custom">Service</a>
+          <a href="programs.html"    class="nav-link nav-link-custom">Programs</a>
+          <a href="contact.html"     class="nav-link nav-link-custom">Contact</a>
+          <a href="appointment.html" class="nav-link nav-link-custom nav-cta ms-2">
+            <i class="bi bi-calendar2-check me-1"></i> Book Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO — redesigned with animated orbs + dot-grid texture
+============================================================ -->
+<section class="page-header" id="about" aria-label="About page hero">
+  <!-- Animated background orbs -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="breadcrumb-bar" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span style="color:rgba(255,255,255,.65)">About Us</span>
+    </div>
+
+    <div class="page-header-eyebrow">About St. Martha</div>
+
+    <h1>Compassionate Care,<br><em>Rooted in Community.</em></h1>
+
+    <p>Nestled in Kiminini, Trans Nzoia — a hospital built on faith, humanity, and an unwavering promise to heal every life with dignity.</p>
+
+    <!-- Quick-trust hero chips -->
+    <div class="hero-chips">
+      <span class="hero-chip"><i class="bi bi-heart-pulse-fill"></i> Est. 2023</span>
+      <span class="hero-chip"><i class="bi bi-geo-alt-fill"></i> Kiminini, Trans Nzoia</span>
+      <span class="hero-chip"><i class="bi bi-shield-fill-check"></i> Patient-Centred Care</span>
+      <span class="hero-chip"><i class="bi bi-telephone-fill"></i> 24/7 Emergency</span>
+    </div>
+  </div>
+
+  <!-- Animated scroll indicator -->
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS BAR — animated counters
+     NOTE: counter targets set via data-target attributes
+============================================================ -->
+<div class="stats-bar" aria-label="Hospital achievements at a glance">
+  <div class="container p-0">
+    <div class="stats-bar-inner">
+
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-num">
+          <span class="counter" data-target="2000" data-suffix="+">0</span>
+        </div>
+        <div class="stat-label">Patients Served</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-num">
+          <span class="counter" data-target="15" data-suffix="+">0</span>
+        </div>
+        <div class="stat-label">Medical Staff</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-num">
+          <span class="counter" data-target="10" data-suffix="+">0</span>
+        </div>
+        <div class="stat-label">Specialties</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-4">
+        <div class="stat-num">
+          <span class="counter" data-target="24" data-suffix="/7">0</span>
+        </div>
+        <div class="stat-label">Emergency Ready</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT INTRO
+============================================================ -->
+<section class="intro-section section-py" aria-labelledby="intro-heading">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal-left">
+        <div class="intro-image-wrap">
+          <!-- REPLACE: swap src with your real community/outdoor photo -->
+          <img class="intro-img" loading="lazy"
+            src="img/cokids.jpg"
+            alt="St. Martha community outreach — children and healthcare workers"
+            onerror="this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80';this.onerror=null">
+          <div class="intro-badge" aria-label="Established 2023">
+            <div class="big">2023</div>
+            <div class="sm">Est. in Kiminini</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7 reveal-right">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title" id="intro-heading">Compassionate Care, Rooted in Community Well-Being</h2>
+        <p class="section-body">At St. Martha Kinga Na Tiba, we believe that healthcare is more than treatment — it's a promise of compassion, integrity, and excellence. Nestled in the serene environment of Kiminini, Trans Nzoia, we are dedicated to fostering holistic healing for every patient who walks through our doors.</p>
+        <p class="section-body mt-3">Guided by a patient-centred approach, our team combines expertise with empathy to deliver care that restores both health and hope.</p>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <span class="feature-pill"><i class="fas fa-user-md"></i> Qualified Doctors</span>
+          <span class="feature-pill"><i class="fas fa-procedures"></i> Emergency Services</span>
+          <span class="feature-pill"><i class="fas fa-microscope"></i> Accurate Testing</span>
+          <span class="feature-pill"><i class="fas fa-ambulance"></i> On-Call Ambulance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHO WE ARE
+============================================================ -->
+<section class="alternate-section section-py" aria-labelledby="who-heading">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title" id="who-heading">Caring for Every Life with Dignity and Dedication</h2>
+        <p class="section-body"><strong style="color:var(--navy)">St. Martha Kinga Na Tiba</strong> is a community-focused healthcare institution dedicated to delivering compassionate, high-quality medical care. Established in <strong style="color:var(--navy)">2023</strong>, we've become a trusted name in Kiminini, Trans Nzoia, known for our commitment to patient well-being and our holistic approach to healing.</p>
+        <p class="section-body mt-3">We serve people from all walks of life with empathy, professionalism, and respect — ensuring that every patient receives not only effective treatment but genuine care and understanding.</p>
+
+        <div class="highlight-callout">
+          At St. Martha, health isn't just restored — it's nurtured through <strong>compassion, integrity, and excellence.</strong>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal reveal-delay-2">
+        <!-- REPLACE: swap src with a real photo of the hospital interior or staff -->
+        <img class="alt-img" loading="lazy"
+          src="img/KNT.jpg"
+          alt="St. Martha Hospital — interior view showing caring staff"
+          onerror="this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80';this.onerror=null">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HEALING ENVIRONMENT
+============================================================ -->
+<section class="alternate-section shaded section-py" aria-labelledby="env-heading">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-lg-row-reverse">
+      <div class="col-lg-6 reveal">
+        <div class="section-label">Our Environment</div>
+        <h2 class="section-title" id="env-heading">A Serene Space for Comfort, Care &amp; Recovery</h2>
+        <p class="section-body">Located in a peaceful environment in <strong style="color:var(--navy)">Kiminini</strong>, St. Martha provides a calm and welcoming space designed to support healing and restore hope. Our facility's serene surroundings offer patients emotional ease and the privacy needed to focus on recovery.</p>
+        <p class="section-body mt-3">From the moment you step into our grounds, you are welcomed into a sanctuary of care — a place where medical expertise meets compassion, and where every individual feels valued, respected, and safe.</p>
+      </div>
+
+      <div class="col-lg-6 reveal reveal-delay-2">
+        <!-- REPLACE: swap src with an outdoor/facility photograph of St. Martha grounds -->
+        <img class="alt-img" loading="lazy"
+          src="img/serene.jpg"
+          alt="St. Martha serene hospital environment and grounds"
+          onerror="this.src='https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=800&q=80';this.onerror=null">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MISSION & VISION — premium glass cards
+============================================================ -->
+<section class="mv-section section-py" aria-labelledby="mv-heading">
+  <div class="container" style="position:relative;z-index:2">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label" style="justify-content:center;color:rgba(19,197,221,.8)">Our Purpose</div>
+      <h2 class="section-title" id="mv-heading" style="color:white">Our Professional Commitment<br>to Your Health</h2>
+      <p style="color:rgba(255,255,255,.55);font-size:16px;max-width:560px;margin:0 auto">We uphold the highest standards of medical practice while prioritising compassionate, patient-centred care.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6 reveal reveal-delay-1">
+        <div class="mv-card">
+          <div class="mv-icon" aria-hidden="true"><i class="bi bi-eye-fill"></i></div>
+          <h3>Vision</h3>
+          <p>Fostering holistic healing in the community through compassionate medical care — a future where every community thrives in health and wellness.</p>
+          <div class="tagline">A healthier, stronger community for all</div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal reveal-delay-2">
+        <div class="mv-card">
+          <div class="mv-icon" aria-hidden="true"><i class="bi bi-bullseye"></i></div>
+          <h3>Mission</h3>
+          <p>Delivering exceptional healthcare that ensures well-being, safety, and dignity for all patients — empowering lives with quality care and compassionate service.</p>
+          <div class="tagline">Care that uplifts every individual</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CORE VALUES — flip cards
+============================================================ -->
+<section class="values-section section-py" aria-labelledby="values-heading">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label" style="justify-content:center">Core Values</div>
+      <h2 class="section-title" id="values-heading">The Principles That Guide Us</h2>
+      <p class="section-body mx-auto" style="max-width:520px">
+        The values that shape how we care for our patients, our community, and each other — every single day.
+        <em>Hover to reveal.</em>
+      </p>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Each card: tabindex=0 lets keyboard users focus & flip via :focus-within -->
+      <div class="col-md-4 col-lg-3 reveal reveal-delay-1">
+        <div class="value-card-wrap" tabindex="0" role="button" aria-label="Compassion — click to read more">
+          <div class="value-card-inner">
+            <div class="value-face value-front"><i class="bi bi-heart-fill" aria-hidden="true"></i><h4>Compassion</h4></div>
+            <div class="value-face value-back"><div class="back-label">Compassion</div><p>We treat every patient with empathy, kindness, and genuine care — listening, understanding, and supporting every step of the way.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3 reveal reveal-delay-1">
+        <div class="value-card-wrap" tabindex="0" role="button" aria-label="Integrity — click to read more">
+          <div class="value-card-inner">
+            <div class="value-face value-front"><i class="bi bi-shield-check" aria-hidden="true"></i><h4>Integrity</h4></div>
+            <div class="value-face value-back"><div class="back-label">Integrity</div><p>We uphold honesty, transparency, and strong ethical standards in every decision — patients can always trust our care.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3 reveal reveal-delay-2">
+        <div class="value-card-wrap" tabindex="0" role="button" aria-label="Excellence — click to read more">
+          <div class="value-card-inner">
+            <div class="value-face value-front"><i class="bi bi-star-fill" aria-hidden="true"></i><h4>Excellence</h4></div>
+            <div class="value-face value-back"><div class="back-label">Excellence</div><p>We continuously improve to deliver the highest clinical standards and exceptional patient outcomes at every turn.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3 reveal reveal-delay-2">
+        <div class="value-card-wrap" tabindex="0" role="button" aria-label="Collaboration — click to read more">
+          <div class="value-card-inner">
+            <div class="value-face value-front"><i class="bi bi-people-fill" aria-hidden="true"></i><h4>Collaboration</h4></div>
+            <div class="value-face value-back"><div class="back-label">Collaboration</div><p>Teamwork with patients, families, and healthcare teams strengthens trust and enhances care quality for all.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3 reveal reveal-delay-3">
+        <div class="value-card-wrap" tabindex="0" role="button" aria-label="Trust — click to read more">
+          <div class="value-card-inner">
+            <div class="value-face value-front"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><h4>Trust</h4></div>
+            <div class="value-face value-back"><div class="back-label">Trust</div><p>We build trust through confidentiality, reliability, and respect — ensuring patients always feel safe and supported.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3 reveal reveal-delay-3">
+        <div class="value-card-wrap" tabindex="0" role="button" aria-label="Professionalism — click to read more">
+          <div class="value-card-inner">
+            <div class="value-face value-front"><i class="bi bi-person-badge-fill" aria-hidden="true"></i><h4>Professionalism</h4></div>
+            <div class="value-face value-back"><div class="back-label">Professionalism</div><p>Our team demonstrates expertise, accountability, and respect at all times, upholding the highest medical standards.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3 reveal reveal-delay-4">
+        <div class="value-card-wrap" tabindex="0" role="button" aria-label="Respect — click to read more">
+          <div class="value-card-inner">
+            <div class="value-face value-front"><i class="bi bi-hand-thumbs-up-fill" aria-hidden="true"></i><h4>Respect</h4></div>
+            <div class="value-face value-back"><div class="back-label">Respect</div><p>We value every person's dignity, culture, beliefs, and background. Respect shapes every interaction we have.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OUR STORY — three narrative blocks
+============================================================ -->
+<div class="story-section">
+
+  <!-- Block 01 -->
+  <div class="story-block">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <div class="story-text-wrap">
+            <div class="story-num" aria-hidden="true">01</div>
+            <div class="story-tag">Our Story</div>
+            <h3>Where It All Began</h3>
+            <p>St. Martha Hospital was born from a calling — a heartfelt desire to transform healthcare access for communities long underserved. For years, families in rural areas faced enormous challenges travelling long distances in search of reliable medical care. The vision for St. Martha emerged as a beacon of hope, built on the belief that no one should struggle to receive dignified, timely, and compassionate healthcare.</p>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal-right">
+          <!-- REPLACE: swap with a photo depicting the early beginnings or community need -->
+          <img class="story-img" loading="lazy"
+            src="img/Accessh.jpg"
+            alt="Families accessing healthcare — the need that inspired St. Martha"
+            onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80';this.onerror=null">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 02 -->
+  <div class="story-block">
+    <div class="container">
+      <div class="row align-items-center g-5 flex-lg-row-reverse">
+        <div class="col-lg-6 reveal-right">
+          <div class="story-text-wrap">
+            <div class="story-num" aria-hidden="true">02</div>
+            <div class="story-tag">Our Inspiration</div>
+            <h3>A Vision Inspired by Faith &amp; Humanity</h3>
+            <p>The spirit behind St. Martha is deeply rooted in compassion, faith, and humanity. The founders drew inspiration from the story of <strong>St. Martha</strong> — a timeless symbol of service, care, and selfless devotion. Just as St. Martha welcomed and nurtured those around her, the hospital was built to embody those same enduring values: to serve with dedication, to provide care with empathy, and to uplift every life that crosses our path.</p>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal-left">
+          <!-- REPLACE: swap with an inspirational or faith-based photo -->
+          <img class="story-img" loading="lazy"
+            src="img/stmarthaimg.jpg"
+            alt="St. Martha — inspiration from faith and humanity"
+            onerror="this.src='https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=800&q=80';this.onerror=null">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 03 -->
+  <div class="story-block">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <div class="story-text-wrap">
+            <div class="story-num" aria-hidden="true">03</div>
+            <div class="story-tag">Our Foundation</div>
+            <h3>Built on Dignity &amp; Ubuntu</h3>
+            <p>At the core of St. Martha lies one unwavering belief — <strong>every person deserves dignified, respectful, and compassionate healthcare.</strong> We are more than a hospital; we are a safe haven where care is given with empathy, where healing is nurtured, and where every patient is seen, heard, and valued. Guided by the principle of <strong>Ubuntu</strong> — <em>"I am because we are"</em> — we recognise that the well-being of one is connected to the well-being of all.</p>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal-right">
+          <!-- REPLACE: swap with a community/teamwork photo -->
+          <img class="story-img" loading="lazy"
+            src="img/ubuntu.jpg"
+            alt="Ubuntu — community and collective well-being at St. Martha"
+            onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80';this.onerror=null">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     MILESTONE TIMELINE — new section
+============================================================ -->
+<section class="timeline-section" aria-labelledby="timeline-heading">
+  <div class="container" style="position:relative;z-index:2">
+    <div class="text-center reveal">
+      <div class="timeline-label">Our Journey</div>
+      <h2 class="timeline-title" id="timeline-heading">Key Milestones</h2>
+    </div>
+
+    <div class="timeline-track">
+
+      <div class="tl-item reveal">
+        <div class="tl-content">
+          <div class="tl-year">Early 2023</div>
+          <h4>Foundation &amp; Vision</h4>
+          <p>St. Martha Kinga Na Tiba is conceptualised — a response to the unmet healthcare needs of communities across Trans Nzoia.</p>
+        </div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-1">
+        <div class="tl-spacer"></div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">Mid 2023</div>
+          <h4>Doors Open</h4>
+          <p>St. Martha officially opens its doors in Kiminini, welcoming its first patients with a team of dedicated medical professionals.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-2">
+        <div class="tl-content">
+          <div class="tl-year">Late 2023</div>
+          <h4>Emergency &amp; Outpatient Services</h4>
+          <p>Full emergency care and outpatient departments launch, significantly reducing travel burden for local families.</p>
+        </div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-3">
+        <div class="tl-spacer"></div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">2024</div>
+          <h4>Community Health Programs</h4>
+          <p>Expanding beyond the hospital walls, St. Martha launches outreach and community wellness programs across Trans Nzoia.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-4">
+        <div class="tl-content">
+          <div class="tl-year">2025 — Today</div>
+          <h4>Growing with Our Community</h4>
+          <p>With a growing team, expanding services, and thousands of patients served, St. Martha continues its mission of dignified care for all.</p>
+        </div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOSPITAL GALLERY — new section
+     ✅ Masonry-inspired responsive grid
+     ✅ Lazy loading on all images
+     ✅ Lightbox modal with keyboard support
+     ✅ Hover overlays + zoom icons
+     REPLACE: update src attributes below with real hospital photos
+============================================================ -->
+<section class="gallery-section" aria-labelledby="gallery-heading">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label" style="justify-content:center">Hospital Gallery</div>
+      <h2 class="section-title" id="gallery-heading">A Glimpse Inside St. Martha</h2>
+      <p class="section-body mx-auto" style="max-width:520px">From our welcoming spaces to our dedicated team at work — a window into the heart of our hospital.</p>
+    </div>
+
+    <div class="gallery-grid" role="list">
+
+      <!-- Gallery Item 1 — large hero cell (spans 2 cols × 2 rows on desktop) -->
+      <!-- REPLACE: swap src with a wide hero photo of the hospital exterior or main hall -->
+      <div class="gallery-item reveal reveal-delay-1" role="listitem"
+           data-lightbox-src="img/gallery1.jpg"
+           data-lightbox-src-fallback="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80"
+           data-caption="St. Martha Hospital — Main Building"
+           tabindex="0" aria-label="View larger: St. Martha Hospital Main Building">
+        <img loading="lazy"
+          src="img/gallery1.jpg"
+          alt="St. Martha Hospital main building exterior"
+          onerror="this.src='img/b7.jpg';this.onerror=null">
+        <div class="gallery-overlay">
+          <span class="gallery-caption">Main Building</span>
+        </div>
+        <div class="gallery-zoom" aria-hidden="true"><i class="bi bi-zoom-in"></i></div>
+      </div>
+
+      <!-- Gallery Item 2 -->
+      <!-- REPLACE: swap src with a photo of the reception or waiting area -->
+      <div class="gallery-item reveal reveal-delay-2" role="listitem"
+           data-lightbox-src="img/gallery2.jpg"
+           data-lightbox-src-fallback="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80"
+           data-caption="Reception & Waiting Area"
+           tabindex="0" aria-label="View larger: Reception and Waiting Area">
+        <img loading="lazy"
+          src="img/gallery2.jpg"
+          alt="St. Martha reception and waiting area"
+          onerror="this.src='img/b3.jpg';this.onerror=null">
+        <div class="gallery-overlay">
+          <span class="gallery-caption">Kinga Na Tiba Environment</span>
+        </div>
+        <div class="gallery-zoom" aria-hidden="true"><i class="bi bi-zoom-in"></i></div>
+      </div>
+
+      <!-- Gallery Item 3 -->
+      <!-- REPLACE: swap src with a photo of medical staff or consultation room -->
+      <div class="gallery-item reveal reveal-delay-3" role="listitem"
+           data-lightbox-src="img/gallery3.jpg"
+           data-lightbox-src-fallback="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800&q=80"
+           data-caption="Medical Team at Work"
+           tabindex="0" aria-label="View larger: Medical Team at Work">
+        <img loading="lazy"
+          src="img/gallery3.jpg"
+          alt="St. Martha medical team consulting with a patient"
+          onerror="this.src='img/t9.jpg';this.onerror=null">
+        <div class="gallery-overlay">
+          <span class="gallery-caption">Medical Team With Community Health Promoters</span>
+        </div>
+        <div class="gallery-zoom" aria-hidden="true"><i class="bi bi-zoom-in"></i></div>
+      </div>
+
+      <!-- Gallery Item 4 -->
+      <!-- REPLACE: swap src with a photo of the laboratory or pharmacy -->
+      <div class="gallery-item reveal reveal-delay-2" role="listitem"
+           data-lightbox-src="img/gallery4.jpg"
+           data-lightbox-src-fallback="https://images.unsplash.com/photo-1582560475093-ba66accbc424?w=800&q=80"
+           data-caption="Laboratory & Diagnostics"
+           tabindex="0" aria-label="View larger: Laboratory and Diagnostics">
+        <img loading="lazy"
+          src="img/gallery4.jpg"
+          alt="St. Martha laboratory and diagnostics facilities"
+          onerror="this.src='https://images.unsplash.com/photo-1582560475093-ba66accbc424?w=800&q=80';this.onerror=null">
+        <div class="gallery-overlay">
+          <span class="gallery-caption">Laboratory</span>
+        </div>
+        <div class="gallery-zoom" aria-hidden="true"><i class="bi bi-zoom-in"></i></div>
+      </div>
+
+      <!-- Gallery Item 5 — wide cell (spans 2 cols on desktop) -->
+      <!-- REPLACE: swap src with a community outreach or maternity ward photo -->
+      <div class="gallery-item reveal reveal-delay-3" role="listitem"
+           data-lightbox-src="img/gallery5.jpg"
+           data-lightbox-src-fallback="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=1200&q=80"
+           data-caption="Community Health Outreach"
+           tabindex="0" aria-label="View larger: Community Health Outreach">
+        <img loading="lazy"
+          src="img/gallery5.jpg"
+          alt="St. Martha community health outreach programme"
+          onerror="this.src='img/Vaccination.jpg';this.onerror=null">
+        <div class="gallery-overlay">
+          <span class="gallery-caption">Community Outreach</span>
+        </div>
+        <div class="gallery-zoom" aria-hidden="true"><i class="bi bi-zoom-in"></i></div>
+      </div>
+
+      <!-- Gallery Item 6 -->
+      <!-- REPLACE: swap src with a photo of the hospital grounds or garden -->
+      <div class="gallery-item reveal reveal-delay-4" role="listitem"
+           data-lightbox-src="img/gallery6.jpg"
+           data-lightbox-src-fallback="img/b4.jpg"
+           data-caption="Hospital Grounds"
+           tabindex="0" aria-label="View larger: Hospital Grounds">
+        <img loading="lazy"
+          src="img/gallery6.jpg"
+          alt="St. Martha peaceful hospital grounds and surroundings"
+          onerror="this.src='img/b4.jpg';this.onerror=null">
+        <div class="gallery-overlay">
+          <span class="gallery-caption">Hospital Grounds</span>
+        </div>
+        <div class="gallery-zoom" aria-hidden="true"><i class="bi bi-zoom-in"></i></div>
+      </div>
+
+    </div><!-- /.gallery-grid -->
+  </div>
+</section>
+
+<!-- ============================================================
+     LIGHTBOX MODAL — accessible, keyboard-closable
+============================================================ -->
+<div class="lightbox-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lightbox-img-wrap">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Get In Touch</div>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-pin" aria-hidden="true"></i> P.O. BOX 965 Kitale</p>
+            <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Kiminini, Trans Nzoia</p>
+            <p><i class="fas fa-envelope" aria-hidden="true"></i> stmarthasmedicare@gmail.com</p>
+            <p><i class="fas fa-phone-alt" aria-hidden="true"></i> +254 731 948 998</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-angle-right" aria-hidden="true"></i> About Us</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Our Services</a></li>
+            <li><a href="contact.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Services</div>
+          <ul class="footer-links">
+            <li><a href="service.html"><i class="fas fa-angle-right" aria-hidden="true"></i> General Medicine</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Pediatrics</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Maternal Health</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Laboratory</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Emergency Care</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right" aria-hidden="true"></i> Pharmacy</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Newsletter</div>
+          <div class="newsletter-input">
+            <input type="email" placeholder="Your email address" aria-label="Email address for newsletter">
+            <button type="button">Sign Up</button>
+          </div>
+          <div style="margin-top:20px;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:var(--font-mono);margin-bottom:10px">Follow Us</div>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/stmarthaknt/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://youtube.com/@stmarthaknt?si=Z3ZyISnnWlF0Wtjw" target="_blank" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; 2025 <a href="#">St. Martha Kinga Na Tiba</a>. All Rights Reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0" style="color:rgba(255,255,255,.3)">Kinga na Tiba — Kiminini, Trans Nzoia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ============================================================
+   1. NAVBAR SCROLL SHADOW
+============================================================ */
+const navbar = document.getElementById('mainNavbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+/* ============================================================
+   2. SCROLL REVEAL — Intersection Observer (GPU-optimised)
+============================================================ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      revealObserver.unobserve(e.target); // fire once, no re-observe needed
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  revealObserver.observe(el);
+});
+
+/* ============================================================
+   3. ANIMATED COUNTERS — fire when stats bar enters viewport
+============================================================ */
+function animateCounter(el) {
+  const target  = parseInt(el.dataset.target, 10);
+  const suffix  = el.dataset.suffix || '';
+  const duration = 1600; // ms
+  const start   = performance.now();
+
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    // Ease-out quad
+    const eased = 1 - (1 - progress) * (1 - progress);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const statsBar = document.querySelector('.stats-bar');
+if (statsBar) counterObserver.observe(statsBar);
+
+/* ============================================================
+   4. GALLERY LIGHTBOX — accessible, keyboard-closable
+============================================================ */
+const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+const lightboxImg      = document.getElementById('lightboxImg');
+const lightboxCaption  = document.getElementById('lightboxCaption');
+const lightboxClose    = document.getElementById('lightboxClose');
+
+function openLightbox(item) {
+  // Use primary src; fallback handled by img onerror below
+  let src = item.dataset.lightboxSrc || '';
+  const fallback = item.dataset.lightboxSrcFallback || '';
+  const caption  = item.dataset.caption || '';
+
+  lightboxImg.src = src;
+  lightboxImg.alt = caption;
+  // If primary fails, use fallback
+  lightboxImg.onerror = () => { lightboxImg.src = fallback; lightboxImg.onerror = null; };
+  lightboxCaption.textContent = caption;
+
+  lightboxBackdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  lightboxClose.focus();
+}
+
+function closeLightbox() {
+  lightboxBackdrop.classList.remove('open');
+  document.body.style.overflow = '';
+  lightboxImg.src = '';
+}
+
+// Open on click or Enter/Space (keyboard)
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', () => openLightbox(item));
+  item.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLightbox(item);
+    }
+  });
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxBackdrop.addEventListener('click', e => {
+  if (e.target === lightboxBackdrop) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+/* ============================================================
+   5. BACK TO TOP
+============================================================ */
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  btt.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+btt.addEventListener('click', e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

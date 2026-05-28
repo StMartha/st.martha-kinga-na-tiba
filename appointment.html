@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Appointment — St. Martha Hospital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="img/kli.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#0B1E3D;--navy-mid:#132B52;--teal:#13C5DD;--teal-dark:#0EA8BF;
+      --teal-pale:#E4F9FC;--gold:#E8B84B;--white:#FFFFFF;--off-white:#F7F8FA;
+      --text:#2D3A4A;--muted:#6B7A8D;--border:#DCE3EC;--danger:#DC3545;
+      --shadow:0 8px 40px rgba(11,30,61,0.10);
+      --shadow-hover:0 20px 60px rgba(11,30,61,0.18);
+      --radius:14px;--radius-lg:22px;
+      --font-display:'Playfair Display',Georgia,serif;
+      --font-body:'DM Sans',sans-serif;
+      --font-mono:'DM Mono',monospace;
+      --transition:all 0.36s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);color:var(--text);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    /* ── TOPBAR ── */
+    .topbar{background:var(--navy);padding:10px 0;font-size:13px}
+    .topbar a{color:rgba(255,255,255,.7);text-decoration:none;transition:var(--transition);display:inline-flex;align-items:center;gap:6px}
+    .topbar a:hover{color:var(--teal)}
+    .topbar .sep{color:rgba(255,255,255,.2);margin:0 14px}
+    .topbar .socials{display:flex;gap:10px;justify-content:flex-end}
+    .topbar .socials a{width:28px;height:28px;border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
+    .topbar .socials a:hover{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+
+    /* ── NAVBAR ── */
+    .main-navbar{position:sticky;top:0;z-index:1000;background:var(--white);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(11,30,61,.06);transition:var(--transition)}
+    .main-navbar.scrolled{box-shadow:0 4px 30px rgba(11,30,61,.13)}
+    .navbar-brand-text h1{font-family:var(--font-display);font-size:22px;color:var(--teal);line-height:1;margin:0}
+    .navbar-brand-text p{font-family:var(--font-mono);font-size:11px;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;margin:2px 0 0}
+    .nav-link-custom{font-weight:500;font-size:14px;color:var(--navy)!important;padding:8px 16px!important;border-radius:8px;transition:var(--transition);position:relative}
+    .nav-link-custom::after{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:2px;background:var(--teal);border-radius:2px;transform:scaleX(0);transition:var(--transition)}
+    .nav-link-custom:hover::after,.nav-link-custom.active::after{transform:scaleX(1)}
+    .nav-link-custom:hover{color:var(--teal)!important}
+    .nav-cta{background:var(--teal);color:var(--navy)!important;font-weight:600;padding:9px 22px!important;border-radius:50px}
+    .nav-cta:hover{background:var(--teal-dark)!important}
+    .nav-cta::after{display:none}
+    .dropdown-menu{border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px}
+    .dropdown-item{border-radius:8px;font-size:14px;color:var(--text);padding:8px 14px;transition:var(--transition)}
+    .dropdown-item:hover{background:var(--teal-pale);color:var(--teal-dark)}
+
+    /* ── PAGE HEADER ── */
+    .page-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 60%,#0E3060 100%);padding:90px 0 70px;position:relative;overflow:hidden}
+    .page-header::before{content:'';position:absolute;top:-120px;right:-120px;width:600px;height:600px;background:radial-gradient(circle,rgba(19,197,221,.12) 0%,transparent 65%)}
+    .page-header::after{content:'';position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,184,75,.07) 0%,transparent 65%)}
+    .page-header .container{position:relative;z-index:2}
+    .page-header-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .page-header-eyebrow::before{content:'';width:30px;height:1px;background:var(--teal)}
+    .page-header h1{font-family:var(--font-display);font-size:clamp(36px,5vw,64px);font-weight:900;color:var(--white);line-height:1.12;letter-spacing:-1px;margin-bottom:20px}
+    .page-header h1 em{font-style:italic;color:var(--teal)}
+    .page-header p{font-size:17px;line-height:1.8;color:rgba(255,255,255,.6);max-width:540px}
+    .breadcrumb-bar{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.45);margin-bottom:24px;font-family:var(--font-mono)}
+    .breadcrumb-bar a{color:var(--teal);text-decoration:none}
+    .breadcrumb-bar span{color:rgba(255,255,255,.25)}
+
+    /* ── SECTION UTILS ── */
+    .section-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--teal-dark);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .section-label::before{content:'';width:30px;height:2px;background:var(--teal);border-radius:2px;flex-shrink:0}
+    .section-title{font-family:var(--font-display);font-size:clamp(26px,3.2vw,42px);font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-.5px;margin-bottom:16px}
+    .section-py{padding:96px 0}
+
+    /* ── APPOINTMENT LAYOUT ── */
+    .appt-section{background:var(--off-white)}
+    .appt-layout{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+    @media(max-width:991px){.appt-layout{grid-template-columns:1fr}}
+
+    /* ── FORM CARD ── */
+    .form-card{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+    .form-card-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:28px 32px;position:relative;overflow:hidden}
+    .form-card-header::after{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(19,197,221,.15) 0%,transparent 65%)}
+    .form-card-header h2{font-family:var(--font-display);font-size:24px;font-weight:700;color:white;margin-bottom:6px;position:relative;z-index:1}
+    .form-card-header p{font-size:14px;color:rgba(255,255,255,.6);margin:0;position:relative;z-index:1}
+    .form-card-body{padding:32px}
+
+    /* Privacy Notice */
+    .privacy-notice{background:var(--teal-pale);border-left:3px solid var(--teal);border-radius:10px;padding:14px 16px;margin-bottom:28px;display:flex;align-items:flex-start;gap:12px}
+    .privacy-notice i{color:var(--teal-dark);font-size:16px;margin-top:1px;flex-shrink:0}
+    .privacy-notice p{font-size:13px;color:var(--text);line-height:1.6;margin:0}
+    .privacy-notice a{color:var(--teal-dark);font-weight:600;text-decoration:none}
+    .privacy-notice a:hover{text-decoration:underline}
+
+    /* Step indicator */
+    .step-indicator{display:flex;gap:0;margin-bottom:32px}
+    .step{flex:1;text-align:center;position:relative}
+    .step::after{content:'';position:absolute;top:18px;left:50%;right:-50%;height:2px;background:var(--border);z-index:0}
+    .step:last-child::after{display:none}
+    .step-dot{width:36px;height:36px;border-radius:50%;background:var(--border);color:var(--muted);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;position:relative;z-index:1;transition:var(--transition);font-family:var(--font-mono)}
+    .step.active .step-dot,.step.done .step-dot{background:var(--teal);color:var(--navy)}
+    .step.done .step-dot{background:var(--navy)}
+    .step-label{font-size:11px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted);transition:var(--transition)}
+    .step.active .step-label{color:var(--teal-dark)}
+    .step.done .step-label{color:var(--navy)}
+
+    /* Form panels (multi-step) */
+    .form-panel{display:none}
+    .form-panel.active{display:block}
+
+    /* Form fields */
+    .field-group{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:0}
+    @media(max-width:575px){.field-group{grid-template-columns:1fr}}
+    .field-full{grid-column:1 / -1}
+    .form-field{margin-bottom:18px}
+    .form-label{display:block;font-size:13px;font-weight:500;color:var(--navy);margin-bottom:8px}
+    .form-label .req{color:var(--danger);margin-left:3px}
+    .form-label .opt{color:var(--muted);font-size:11px;margin-left:4px;font-weight:400}
+    .input-wrap{display:flex;align-items:center;gap:10px;background:var(--off-white);border:1.5px solid var(--border);border-radius:var(--radius);padding:0 14px;transition:var(--transition)}
+    .input-wrap:focus-within{border-color:var(--teal);background:var(--white);box-shadow:0 0 0 3px rgba(19,197,221,.1)}
+    .input-wrap i{color:var(--muted);font-size:15px;flex-shrink:0;transition:var(--transition)}
+    .input-wrap:focus-within i{color:var(--teal-dark)}
+    .input-wrap input,
+    .input-wrap select,
+    .input-wrap textarea{border:none;background:transparent;outline:none;width:100%;font-size:14px;color:var(--text);font-family:var(--font-body);padding:13px 0}
+    .input-wrap textarea{min-height:90px;resize:vertical;padding:13px 0}
+    .input-wrap select{cursor:pointer;-webkit-appearance:none;appearance:none}
+    .select-wrap{position:relative}
+    .select-wrap::after{content:'\F282';font-family:'bootstrap-icons';position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:13px}
+    .field-error{font-size:12px;color:var(--danger);margin-top:5px;display:none}
+    .field-error.show{display:block}
+    .input-wrap.error{border-color:var(--danger);background:#FFF8F8}
+
+    /* File upload */
+    .file-upload-wrap{background:var(--off-white);border:1.5px dashed var(--border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:var(--transition)}
+    .file-upload-wrap:hover{border-color:var(--teal);background:var(--teal-pale)}
+    .file-upload-wrap i{font-size:28px;color:var(--muted);margin-bottom:8px;display:block}
+    .file-upload-wrap p{font-size:13px;color:var(--muted);margin:0}
+    .file-upload-wrap strong{color:var(--teal-dark)}
+    .file-name-display{font-size:12px;color:var(--teal-dark);margin-top:8px;font-family:var(--font-mono)}
+
+    /* CAPTCHA */
+    .captcha-row{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .captcha-box{background:var(--navy);color:white;font-family:var(--font-mono);font-size:18px;font-weight:700;letter-spacing:4px;padding:10px 18px;border-radius:10px;user-select:none;min-width:120px;text-align:center}
+    .captcha-refresh{background:transparent;border:1.5px solid var(--border);color:var(--muted);font-size:12px;padding:6px 12px;border-radius:50px;cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+    .captcha-refresh:hover{border-color:var(--teal);color:var(--teal-dark)}
+
+    /* Form nav buttons */
+    .form-nav{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+    .btn-next,.btn-prev,.btn-submit{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:600;font-size:15px;border:none;border-radius:50px;cursor:pointer;transition:var(--transition);padding:13px 32px}
+    .btn-next,.btn-submit{background:var(--teal);color:var(--navy)}
+    .btn-next:hover,.btn-submit:hover{background:var(--gold);transform:translateY(-2px);box-shadow:0 10px 30px rgba(19,197,221,.3)}
+    .btn-prev{background:transparent;border:1.5px solid var(--border);color:var(--muted)}
+    .btn-prev:hover{border-color:var(--navy);color:var(--navy)}
+    .btn-submit{background:var(--navy);color:white}
+    .btn-submit:hover{background:var(--teal);color:var(--navy)}
+    .form-msg{font-size:13px;color:var(--danger);min-height:18px;margin-left:4px}
+
+    /* ── SIDEBAR ── */
+    .sidebar-stack{display:flex;flex-direction:column;gap:20px}
+    .sidebar-card{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+    .sidebar-card-header{background:var(--navy);padding:18px 22px}
+    .sidebar-card-header h3{font-family:var(--font-display);font-size:18px;font-weight:700;color:white;margin:0}
+    .sidebar-card-body{padding:22px}
+    .contact-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+    .contact-item:last-child{margin-bottom:0}
+    .contact-icon{width:38px;height:38px;background:var(--teal-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--teal-dark);font-size:16px;flex-shrink:0}
+    .contact-text strong{display:block;font-size:14px;color:var(--navy);margin-bottom:2px}
+    .contact-text span{font-size:13px;color:var(--muted)}
+    .hours-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+    .hours-row:last-child{border-bottom:none}
+    .hours-day{color:var(--navy);font-weight:500}
+    .hours-time{color:var(--muted)}
+    .hours-badge{font-size:11px;font-family:var(--font-mono);padding:3px 8px;border-radius:50px;background:var(--teal-pale);color:var(--teal-dark);border:1px solid rgba(19,197,221,.2)}
+    .why-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+    .why-item:last-child{margin-bottom:0}
+    .why-icon{color:var(--teal);font-size:16px;margin-top:2px;flex-shrink:0}
+    .why-text strong{display:block;font-size:14px;color:var(--navy);margin-bottom:2px}
+    .why-text span{font-size:13px;color:var(--muted)}
+
+    /* ── SUCCESS MODAL ── */
+    .success-modal{position:fixed;inset:0;background:rgba(7,15,23,.55);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(4px)}
+    .success-modal.open{display:flex}
+    .success-modal-inner{background:var(--white);border-radius:var(--radius-lg);padding:48px 40px;text-align:center;max-width:460px;width:92%;box-shadow:0 40px 100px rgba(11,30,61,.3);animation:modalIn .4s ease}
+    @keyframes modalIn{from{opacity:0;transform:scale(.92) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .success-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 12px 40px rgba(19,197,221,.35)}
+    .success-icon i{font-size:36px;color:white}
+    .success-modal-inner h3{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);margin-bottom:12px}
+    .success-modal-inner p{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:24px}
+    .btn-modal-close{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:white;font-weight:600;font-size:14px;padding:12px 30px;border-radius:50px;border:none;cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+    .btn-modal-close:hover{background:var(--teal);color:var(--navy)}
+
+    /* ── REVEAL ── */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.revealed{opacity:1;transform:translateY(0)}
+    .reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}
+
+    /* ── FOOTER ── */
+    .footer{background:var(--navy);color:rgba(255,255,255,.65)}
+    .footer-main{padding:80px 0 48px}
+    .footer-heading{font-family:var(--font-display);font-size:16px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:1px;padding-bottom:12px;border-bottom:2px solid var(--teal);margin-bottom:24px;display:inline-block}
+    .footer-contact p{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:14px;line-height:1.5}
+    .footer-contact i{color:var(--teal);margin-top:2px;flex-shrink:0}
+    .footer-links{list-style:none;padding:0}
+    .footer-links li{margin-bottom:10px}
+    .footer-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:14px;display:flex;align-items:center;gap:8px;transition:var(--transition)}
+    .footer-links a i{color:var(--teal);font-size:12px}
+    .footer-links a:hover{color:var(--teal);padding-left:4px}
+    .newsletter-input{display:flex;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+    .newsletter-input input{flex:1;background:rgba(255,255,255,.06);border:none;padding:12px 16px;color:white;font-size:14px;outline:none}
+    .newsletter-input input::placeholder{color:rgba(255,255,255,.3)}
+    .newsletter-input button{background:var(--teal);border:none;color:var(--navy);font-weight:700;padding:12px 20px;cursor:pointer;font-size:14px;transition:var(--transition)}
+    .newsletter-input button:hover{background:var(--gold)}
+    .footer-social{display:flex;gap:10px;margin-top:20px}
+    .footer-social a{width:38px;height:38px;border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:14px;text-decoration:none;transition:var(--transition)}
+    .footer-social a:hover{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:20px 0;font-size:13px}
+    .footer-bottom a{color:var(--teal);text-decoration:none}
+
+    /* BACK TO TOP */
+    .back-to-top{position:fixed;bottom:28px;right:28px;width:46px;height:46px;background:var(--teal);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;box-shadow:0 6px 20px rgba(19,197,221,.4);opacity:0;transform:translateY(20px);transition:var(--transition);z-index:999}
+    .back-to-top.show{opacity:1;transform:translateY(0)}
+    .back-to-top:hover{background:var(--navy);color:var(--teal)}
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar d-none d-lg-block">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center gap-1">
+          <a href="tel:+254731948998"><i class="bi bi-telephone"></i> +254 731 948 998</a>
+          <span class="sep">|</span>
+          <a href="mailto:stmarthasmedicare@gmail.com"><i class="bi bi-envelope"></i> stmarthasmedicare@gmail.com</a>
+        </div>
+      </div>
+      <div class="col-md-6"><div class="socials">
+        <a href="https://www.facebook.com/stmarthaknt/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://youtube.com/@stmarthaknt?si=yd3JQ_eJIdtj_wxj" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="main-navbar" id="mainNavbar">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg py-2">
+      <a href="index.html" class="navbar-brand d-flex align-items-center" style="gap:14px;text-decoration:none">
+        <img src="img/logo4.png" alt="St. Martha" style="height:90px">
+        <div class="navbar-brand-text"><h1>St. Martha</h1><p>Kinga na Tiba</p></div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0 align-items-lg-center gap-1">
+          <a href="index.html" class="nav-link nav-link-custom">Home</a>
+          <a href="about.html" class="nav-link nav-link-custom">About</a>
+          <a href="service.html" class="nav-link nav-link-custom">Service</a>
+          <a href="programs.html" class="nav-link nav-link-custom">Programs</a>
+            </div>
+          </div>
+          <a href="contact.html" class="nav-link nav-link-custom">Contact</a>
+          <a href="appointment.html" class="nav-link nav-link-custom nav-cta ms-2">
+            <i class="bi bi-calendar2-check me-1"></i> Book Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="breadcrumb-bar">
+      <a href="index.html">Home</a><span>/</span>
+      <span style="color:rgba(255,255,255,.6)">Appointment</span>
+    </div>
+    <div class="page-header-eyebrow">Book a Visit</div>
+    <h1>Make an Appointment<br><em>Today.</em></h1>
+    <p>Your health is our priority. Fill in the form below and our team will confirm your booking promptly — with care, respect, and confidentiality.</p>
+  </div>
+</section>
+
+<!-- APPOINTMENT SECTION -->
+<section class="appt-section section-py">
+  <div class="container">
+    <div class="appt-layout">
+
+      <!-- ── FORM COLUMN ── -->
+      <div class="reveal">
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2>Book an Appointment</h2>
+            <p>Please fill in the form below. Our team will confirm your booking via email or phone.</p>
+          </div>
+          <div class="form-card-body">
+
+            <!-- Privacy Notice -->
+            <div class="privacy-notice">
+              <i class="bi bi-shield-lock-fill"></i>
+              <p>All personal, sensitive and health data collected shall be processed in accordance with the <strong>Data Privacy Act No. 24 of 2019</strong>. For more information, <a href="#">read our Data Privacy Statement</a>.</p>
+            </div>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator" id="stepIndicator">
+              <div class="step active" id="step-ind-1"><div class="step-dot">1</div><div class="step-label">Personal</div></div>
+              <div class="step" id="step-ind-2"><div class="step-dot">2</div><div class="step-label">Appointment</div></div>
+              <div class="step" id="step-ind-3"><div class="step-dot">3</div><div class="step-label">Confirm</div></div>
+            </div>
+
+            <form id="apptForm" novalidate>
+
+              <!-- ── STEP 1: Personal Details ── -->
+              <div class="form-panel active" id="panel-1">
+                <div class="field-group">
+                  <div class="form-field">
+                    <label class="form-label">First name <span class="req">*</span></label>
+                    <div class="input-wrap"><i class="bi bi-person"></i><input type="text" name="first_name" placeholder="First name" required></div>
+                    <div class="field-error" id="err-first_name">Please enter your first name.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Middle name <span class="opt">(optional)</span></label>
+                    <div class="input-wrap"><i class="bi bi-person-dash"></i><input type="text" name="middle_name" placeholder="Middle name"></div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Last name <span class="req">*</span></label>
+                    <div class="input-wrap"><i class="bi bi-person"></i><input type="text" name="last_name" placeholder="Last name" required></div>
+                    <div class="field-error" id="err-last_name">Please enter your last name.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Gender <span class="req">*</span></label>
+                    <div class="input-wrap select-wrap"><i class="bi bi-gender-ambiguous"></i>
+                      <select name="gender" required>
+                        <option value="">Select gender</option>
+                        <option>Female</option><option>Male</option>
+                        <option>Non-binary</option><option>Prefer not to say</option>
+                      </select>
+                    </div>
+                    <div class="field-error" id="err-gender">Please select your gender.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Phone number <span class="req">*</span></label>
+                    <div class="input-wrap"><i class="bi bi-telephone"></i><input type="tel" name="phone" placeholder="+254 7XX XXX XXX" required></div>
+                    <div class="field-error" id="err-phone">Please enter a valid phone number.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Email address <span class="req">*</span></label>
+                    <div class="input-wrap"><i class="bi bi-envelope"></i><input type="email" name="email" placeholder="you@example.com" required></div>
+                    <div class="field-error" id="err-email">Please enter a valid email address.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Language preference <span class="req">*</span></label>
+                    <div class="input-wrap select-wrap"><i class="bi bi-translate"></i>
+                      <select name="language_pref" required>
+                        <option value="">Select language</option>
+                        <option>English</option><option>Swahili</option>
+                        <option>French</option><option>Other</option>
+                      </select>
+                    </div>
+                    <div class="field-error" id="err-language_pref">Please select a language preference.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Country of residence <span class="req">*</span></label>
+                    <div class="input-wrap select-wrap"><i class="bi bi-globe2"></i>
+                      <select name="country" required>
+                        <option value="">Select country</option>
+                        <option>Kenya</option><option>Uganda</option>
+                        <option>Tanzania</option><option>Rwanda</option><option>Other</option>
+                      </select>
+                    </div>
+                    <div class="field-error" id="err-country">Please select your country.</div>
+                  </div>
+                  <div class="form-field field-full">
+                    <label class="form-label">Address <span class="opt">(optional)</span></label>
+                    <div class="input-wrap"><i class="bi bi-geo-alt"></i><input type="text" name="address" placeholder="Street, town, area"></div>
+                  </div>
+                </div>
+                <div class="form-nav">
+                  <button type="button" class="btn-next" onclick="goStep(2)">Continue <i class="bi bi-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- ── STEP 2: Appointment Details ── -->
+              <div class="form-panel" id="panel-2">
+                <div class="field-group">
+                  <div class="form-field">
+                    <label class="form-label">Preferred date <span class="req">*</span></label>
+                    <div class="input-wrap"><i class="bi bi-calendar3"></i><input type="date" name="preferred_date" required></div>
+                    <div class="field-error" id="err-preferred_date">Please select a preferred date.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Preferred time <span class="opt">(optional)</span></label>
+                    <div class="input-wrap select-wrap"><i class="bi bi-clock"></i>
+                      <select name="preferred_time">
+                        <option value="">Any time</option>
+                        <option>Morning (8am – 12pm)</option>
+                        <option>Afternoon (12pm – 4pm)</option>
+                        <option>Evening (4pm – 6pm)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Specialty <span class="req">*</span></label>
+                    <div class="input-wrap select-wrap"><i class="bi bi-hospital"></i>
+                      <select name="specialty" id="specialtySelect" required>
+                        <option value="">Select specialty</option>
+                      </select>
+                    </div>
+                    <div class="field-error" id="err-specialty">Please select a specialty.</div>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label">Who is this for? <span class="req">*</span></label>
+                    <div class="input-wrap select-wrap"><i class="bi bi-people"></i>
+                      <select name="for_whom" required>
+                        <option value="">Select</option>
+                        <option>Self</option><option>Child</option>
+                        <option>Parent</option><option>Other</option>
+                      </select>
+                    </div>
+                    <div class="field-error" id="err-for_whom">Please select who this appointment is for.</div>
+                  </div>
+                  <div class="form-field field-full">
+                    <label class="form-label">Primary medical issue <span class="req">*</span></label>
+                    <div class="input-wrap"><i class="bi bi-clipboard2-pulse"></i><textarea name="primary_issue" placeholder="Briefly describe your main concern or reason for visiting…" required></textarea></div>
+                    <div class="field-error" id="err-primary_issue">Please describe your primary medical issue.</div>
+                  </div>
+                  <div class="form-field field-full">
+                    <label class="form-label">Upload referral / records <span class="opt">(optional, max 5MB)</span></label>
+                    <div class="file-upload-wrap" id="fileDropZone" onclick="document.getElementById('fileInput').click()">
+                      <i class="bi bi-cloud-upload"></i>
+                      <p>Click to upload or drag and drop<br><strong>PDF, DOC, JPG, PNG</strong> accepted</p>
+                      <div class="file-name-display" id="fileNameDisplay"></div>
+                    </div>
+                    <input type="file" id="fileInput" name="referral_file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display:none">
+                  </div>
+                </div>
+                <div class="form-nav">
+                  <button type="button" class="btn-prev" onclick="goStep(1)"><i class="bi bi-arrow-left"></i> Back</button>
+                  <button type="button" class="btn-next" onclick="goStep(3)">Review <i class="bi bi-arrow-right"></i></button>
+                </div>
+              </div>
+
+              <!-- ── STEP 3: Review & Confirm ── -->
+              <div class="form-panel" id="panel-3">
+                <div id="reviewContent" style="background:var(--off-white);border-radius:var(--radius);padding:24px;margin-bottom:24px">
+                  <!-- filled by JS -->
+                </div>
+
+                <!-- CAPTCHA -->
+                <div class="form-field">
+                  <label class="form-label">Security code <span class="req">*</span> <span class="opt">— type exactly as shown, case-sensitive</span></label>
+                  <div class="captcha-row">
+                    <div class="captcha-box" id="captchaDisplay">------</div>
+                    <button type="button" class="captcha-refresh" id="captchaRefreshBtn"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
+                  </div>
+                  <div class="input-wrap"><i class="bi bi-key"></i><input type="text" id="captchaInput" placeholder="Enter the code above" required></div>
+                  <div class="field-error" id="err-captcha">Security code does not match. Please try again.</div>
+                </div>
+
+                <div class="form-nav">
+                  <button type="button" class="btn-prev" onclick="goStep(2)"><i class="bi bi-arrow-left"></i> Back</button>
+                  <button type="button" class="btn-submit" id="submitBtn"><i class="bi bi-check-circle"></i> Confirm Booking</button>
+                  <span class="form-msg" id="formMsg"></span>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SIDEBAR ── -->
+      <div class="sidebar-stack reveal reveal-delay-2">
+
+        <!-- Quick Contacts -->
+        <div class="sidebar-card">
+          <div class="sidebar-card-header"><h3>Quick Contacts</h3></div>
+          <div class="sidebar-card-body">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div class="contact-text"><strong>+254 731 948 998</strong><span>Call us to book or enquire</span></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div class="contact-text"><strong>stmarthasmedicare@gmail.com</strong><span>Email for appointments</span></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div class="contact-text"><strong>Kiminini, Trans Nzoia</strong><span>P.O. BOX 965 Kitale</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opening Hours -->
+        <div class="sidebar-card">
+          <div class="sidebar-card-header"><h3>Opening Hours</h3></div>
+          <div class="sidebar-card-body">
+            <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">8:00am – 6:00pm</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">8:00am – 2:00pm</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Emergency only</span></div>
+            <div class="hours-row" style="border-bottom:none;padding-top:14px">
+              <span class="hours-day" style="font-weight:700;color:var(--navy)">Emergency Care</span>
+              <span class="hours-badge">24 / 7</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div class="sidebar-card">
+          <div class="sidebar-card-header"><h3>Why Book With Us</h3></div>
+          <div class="sidebar-card-body">
+            <div class="why-item">
+              <i class="bi bi-shield-check why-icon"></i>
+              <div class="why-text"><strong>Confidential &amp; Safe</strong><span>Your data is protected under the Data Privacy Act.</span></div>
+            </div>
+            <div class="why-item">
+              <i class="bi bi-clock why-icon"></i>
+              <div class="why-text"><strong>Prompt Confirmation</strong><span>We respond within 24 hours to confirm your slot.</span></div>
+            </div>
+            <div class="why-item">
+              <i class="bi bi-people why-icon"></i>
+              <div class="why-text"><strong>Expert Specialists</strong><span>Access to 30+ specialist departments and qualified doctors.</span></div>
+            </div>
+            <div class="why-item">
+              <i class="bi bi-heart-pulse why-icon"></i>
+              <div class="why-text"><strong>Compassionate Care</strong><span>Every patient is seen, heard, and treated with dignity.</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="successModal">
+  <div class="success-modal-inner">
+    <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+    <h3>Appointment Booked!</h3>
+    <p>Thank you — your appointment request has been received. Our team will contact you within 24 hours to confirm your date and time.</p>
+    <button class="btn-modal-close" id="modalCloseBtn"><i class="bi bi-arrow-left me-1"></i> Back to Home</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Get In Touch</div>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-pin"></i> P.O. BOX 965 Kitale</p>
+            <p><i class="fas fa-map-marker-alt"></i> Kiminini, Trans Nzoia</p>
+            <p><i class="fas fa-envelope"></i> stmarthasmedicare@gmail.com</p>
+            <p><i class="fas fa-phone-alt"></i> +254 731 948 998</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Our Services</a></li>
+            <li><a href="contact.html"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Services</div>
+          <ul class="footer-links">
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Emergency Care</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Maternity &amp; Child</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Laboratory</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Mental Health</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Vaccination</a></li>
+            <li><a href="service.html"><i class="fas fa-angle-right"></i> Specialist Clinics</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-heading">Newsletter</div>
+          <div class="newsletter-input">
+            <input type="email" placeholder="Your email address">
+            <button>Sign Up</button>
+          </div>
+          <div style="margin-top:20px;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;font-family:var(--font-mono);margin-bottom:10px">Follow Us</div>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/stmarthaknt/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/company/st-martha-hospital-kiminini" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://youtube.com/@stmarthaknt?si=e5D3UewJMH1UUvSJ" target="_blank"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start"><p class="mb-0">&copy; 2025 <a href="#">St. Martha Hospital</a>. All Rights Reserved.</p></div>
+        <div class="col-md-6 text-center text-md-end"><p class="mb-0" style="color:rgba(255,255,255,.3)">Kinga na Tiba — Kiminini, Trans Nzoia</p></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ── NAVBAR & SCROLL ── */
+const navbar = document.getElementById('mainNavbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 30));
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll', () => btt.classList.toggle('show', window.scrollY > 400));
+btt.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top:0, behavior:'smooth' }); });
+
+/* ── REVEAL ── */
+const ro = new IntersectionObserver(e => e.forEach(en => { if(en.isIntersecting) en.target.classList.add('revealed'); }), { threshold: 0.10 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── SPECIALTIES ── */
+const specialties = [
+  "General Practice / Family Medicine","Internal Medicine","Pediatrics","Neonatology",
+  "Obstetrics & Gynecology","Cardiology","Neurology","Neurosurgery","Orthopedics",
+  "Dermatology","Endocrinology","Gastroenterology","Urology","Nephrology",
+  "Ophthalmology","ENT (Otorhinolaryngology)","Pulmonology","Oncology","Psychiatry",
+  "Physiotherapy","Dentistry","Emergency Medicine","Geriatrics","Palliative Care",
+  "Allergy & Immunology","Infectious Diseases","Rheumatology","Nutrition & Dietetics"
+];
+const specSel = document.getElementById('specialtySelect');
+specialties.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; specSel.appendChild(o); });
+
+/* ── FILE UPLOAD ── */
+const fileInput = document.getElementById('fileInput');
+const fileNameDisplay = document.getElementById('fileNameDisplay');
+const fileDropZone = document.getElementById('fileDropZone');
+fileInput.addEventListener('change', () => {
+  fileNameDisplay.textContent = fileInput.files.length ? '✓ ' + fileInput.files[0].name : '';
+  fileDropZone.style.borderColor = fileInput.files.length ? 'var(--teal)' : '';
+});
+// Drag and drop
+fileDropZone.addEventListener('dragover', e => { e.preventDefault(); fileDropZone.style.borderColor = 'var(--teal)'; fileDropZone.style.background = 'var(--teal-pale)'; });
+fileDropZone.addEventListener('dragleave', () => { fileDropZone.style.borderColor = ''; fileDropZone.style.background = ''; });
+fileDropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  fileDropZone.style.borderColor = 'var(--teal)';
+  const files = e.dataTransfer.files;
+  if (files.length) { fileInput.files = files; fileNameDisplay.textContent = '✓ ' + files[0].name; }
+});
+
+/* ── CAPTCHA ── */
+const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+let captchaCode = '';
+function genCaptcha() {
+  captchaCode = Array.from({length:6}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+  document.getElementById('captchaDisplay').textContent = captchaCode;
+  document.getElementById('captchaInput').value = '';
+}
+document.getElementById('captchaRefreshBtn').addEventListener('click', genCaptcha);
+genCaptcha();
+
+/* ── MULTI-STEP LOGIC ── */
+let currentStep = 1;
+
+// Validation per step
+const step1Fields = ['first_name','last_name','gender','phone','email','language_pref','country'];
+const step2Fields = ['preferred_date','specialty','for_whom','primary_issue'];
+
+function validateFields(names) {
+  let valid = true;
+  names.forEach(name => {
+    const el = document.querySelector(`[name="${name}"]`);
+    const err = document.getElementById(`err-${name}`);
+    const wrap = el ? el.closest('.input-wrap') : null;
+    if (!el) return;
+    const empty = !el.value || !el.value.trim();
+    if (empty) {
+      if (err) { err.classList.add('show'); }
+      if (wrap) { wrap.classList.add('error'); }
+      if (valid) el.focus();
+      valid = false;
+    } else {
+      if (err) err.classList.remove('show');
+      if (wrap) wrap.classList.remove('error');
+    }
+  });
+  return valid;
+}
+
+function buildReview() {
+  const form = document.getElementById('apptForm');
+  const data = new FormData(form);
+  const rows = [
+    ['Full Name', [data.get('first_name'), data.get('middle_name'), data.get('last_name')].filter(Boolean).join(' ')],
+    ['Gender', data.get('gender')],
+    ['Phone', data.get('phone')],
+    ['Email', data.get('email')],
+    ['Language', data.get('language_pref')],
+    ['Country', data.get('country')],
+    ['Address', data.get('address') || '—'],
+    ['Preferred Date', data.get('preferred_date')],
+    ['Preferred Time', data.get('preferred_time') || 'Any time'],
+    ['Specialty', data.get('specialty')],
+    ['Appointment For', data.get('for_whom')],
+    ['Medical Issue', data.get('primary_issue')],
+  ];
+  const html = rows.map(([label, val]) => `
+    <div style="display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px">
+      <div style="width:140px;flex-shrink:0;color:var(--muted);font-family:var(--font-mono);font-size:12px;letter-spacing:.5px;text-transform:uppercase;padding-top:1px">${label}</div>
+      <div style="color:var(--navy);font-weight:500;flex:1">${val || '—'}</div>
+    </div>`).join('');
+  document.getElementById('reviewContent').innerHTML =
+    `<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--teal-dark);margin-bottom:14px">Review your details</div>${html}`;
+}
+
+function updateStepIndicator(step) {
+  [1,2,3].forEach(i => {
+    const ind = document.getElementById(`step-ind-${i}`);
+    ind.classList.remove('active','done');
+    if (i < step) ind.classList.add('done');
+    else if (i === step) ind.classList.add('active');
+    if (i < step) ind.querySelector('.step-dot').innerHTML = '<i class="bi bi-check-lg" style="font-size:13px"></i>';
+    else ind.querySelector('.step-dot').textContent = i;
+  });
+}
+
+window.goStep = function(target) {
+  // Validate before leaving
+  if (target > currentStep) {
+    if (currentStep === 1 && !validateFields(step1Fields)) return;
+    if (currentStep === 2 && !validateFields(step2Fields)) return;
+  }
+  document.getElementById(`panel-${currentStep}`).classList.remove('active');
+  currentStep = target;
+  document.getElementById(`panel-${currentStep}`).classList.add('active');
+  updateStepIndicator(currentStep);
+  if (currentStep === 3) buildReview();
+  // Scroll to form top
+  document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+/* ── SUBMIT ── */
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const msg = document.getElementById('formMsg');
+  const captchaErr = document.getElementById('err-captcha');
+  const captchaInput = document.getElementById('captchaInput');
+  msg.textContent = '';
+  captchaErr.classList.remove('show');
+
+  if (!captchaInput.value.trim()) { captchaErr.classList.add('show'); captchaInput.focus(); return; }
+  if (captchaInput.value.trim() !== captchaCode) { captchaErr.classList.add('show'); captchaInput.value = ''; genCaptcha(); captchaInput.focus(); return; }
+
+  // Show success
+  document.getElementById('successModal').classList.add('open');
+});
+
+document.getElementById('modalCloseBtn').addEventListener('click', () => {
+  document.getElementById('successModal').classList.remove('open');
+  window.location.href = 'index.html';
+});
+document.getElementById('successModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('successModal')) document.getElementById('successModal').classList.remove('open');
+});
+
+// Live input error clearing
+document.querySelectorAll('#apptForm input, #apptForm select, #apptForm textarea').forEach(el => {
+  el.addEventListener('input', () => {
+    const wrap = el.closest('.input-wrap');
+    const err = document.getElementById(`err-${el.name}`);
+    if (el.value.trim()) {
+      if (wrap) wrap.classList.remove('error');
+      if (err) err.classList.remove('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
